@@ -64,7 +64,6 @@ interface NavItem {
   title: string
   url?: string
   icon: any
-  isNew?: boolean
   underDevelopment?: boolean
   external?: boolean
   isPremiumTrigger?: boolean
@@ -83,7 +82,7 @@ const getKcetSections = (unlocked: boolean, onUnlockClick?: () => void): NavSect
       items: [
         { title: "Home", url: "/", icon: Home },
         { title: "Dashboard", url: "/dashboard", icon: LayoutDashboard },
-        { title: "Discussion Forum", url: "/forum", icon: MessageSquare, isNew: true },
+        { title: "Discussion Forum", url: "/forum", icon: MessageSquare },
       ]
     },
     {
@@ -92,9 +91,9 @@ const getKcetSections = (unlocked: boolean, onUnlockClick?: () => void): NavSect
         { title: "College Predictor", url: "/college-predictor", icon: Target },
         { title: "Rank Predictor", url: "/rank-predictor", icon: Calculator },
         { title: "Cutoff Explorer", url: "/cutoff-explorer", icon: Search },
-        { title: "Cutoff Predictor", url: "/cutoff-predictor", icon: Brain, isNew: true },
+        { title: "Cutoff Predictor", url: "/cutoff-predictor", icon: Brain },
         { title: "College Cutoffs", url: "/college-cutoffs", icon: Building2 },
-        { title: "Cutoff Trends", url: "/cutoff-trends", icon: TrendingUp, isNew: true },
+        { title: "Cutoff Trends", url: "/cutoff-trends", icon: TrendingUp },
         { title: "Mock Allotment Simulator", url: "/mock-simulator", icon: Shuffle, underDevelopment: true },
         { title: "College Compare", url: "/college-compare", icon: GitCompare, underDevelopment: true },
       ]
@@ -103,40 +102,40 @@ const getKcetSections = (unlocked: boolean, onUnlockClick?: () => void): NavSect
       label: "Counseling & Verification",
       items: [
         { title: "Round Tracker", url: "/round-tracker", icon: Bell },
-        { title: "Fee Calculator", url: "/fee-calculator", icon: Calculator, isNew: true },
-        { title: "College Directory", url: "/colleges", icon: GraduationCap, isNew: true },
-        { title: "Mock Document Verification", url: "/document-verification", icon: BookOpenCheck, isNew: true },
+        { title: "Fee Calculator", url: "/fee-calculator", icon: Calculator },
+        { title: "College Directory", url: "/colleges", icon: GraduationCap },
+        { title: "Mock Document Verification", url: "/document-verification", icon: BookOpenCheck },
         { title: "Counseling Documents", url: "/documents", icon: FileText },
         { title: "Info Centre", url: "/info-centre", icon: Info },
         { title: "Reviews & Ratings", url: "/reviews", icon: Star },
         { title: "Official CET News", url: "/cet-news", icon: Newspaper },
-        { title: "1-on-1 Counsellor Drive", url: "/counsellor-apply", icon: Users, isNew: true },
+        { title: "Counsellor application", url: "/counsellor-apply", icon: Users },
       ]
     },
     {
-      label: "Prep & Practice Arena",
+      label: "Prep & practice",
       items: [
         { title: "Daily Challenge", url: "/daily-challenge", icon: Flame },
         { title: "Cutoff Clash", url: "/cutoff-clash", icon: Sword },
-        { title: "PYQ Mock Test", url: "/pyq-test", icon: Award, isNew: true },
+        { title: "PYQ Mock Test", url: "/pyq-test", icon: Award },
         { title: "Study Materials", url: "/materials", icon: Book },
       ]
     },
     {
-      label: "Coded Labs & AI",
+      label: "College planning",
       items: [
-        { title: "TesselBot", url: "/ai-counselor", icon: Bot, isNew: true },
-        { title: "Squad Finder", url: "/squad-finder", icon: Users, isNew: true },
-        { title: "Metro Mapper", url: "/metro-mapper", icon: MapPin, isNew: true },
-        { title: "Hidden Gems", url: "/hidden-gems", icon: Gem, isNew: true },
-        { title: "BMTC Transit Mapper", url: "/bmtc-mapper", icon: Bus, isNew: true },
+        { title: "TesselBot", url: "/ai-counselor", icon: Bot },
+        { title: "Squad Finder", url: "/squad-finder", icon: Users },
+        { title: "Metro Mapper", url: "/metro-mapper", icon: MapPin },
+        { title: "Hidden Gems", url: "/hidden-gems", icon: Gem },
+        { title: "BMTC Transit Mapper", url: "/bmtc-mapper", icon: Bus },
         { title: "Blog & Updates", url: "/blog", icon: BookOpen },
       ]
     },
     {
       label: "Community & Support",
       items: [
-        { title: "Student Reviews (Reddit)", url: "/student-reviews", icon: Heart, isNew: true },
+        { title: "Student Reviews (Reddit)", url: "/student-reviews", icon: Heart },
         { title: "Supporters Wall", url: "/supporters", icon: Award },
         { title: "Support Us (Donate)", url: "/donate", icon: Heart },
         { title: "Feature Request", url: "/request-feature", icon: Lightbulb },
@@ -163,15 +162,15 @@ const getKseabSections = (): NavSection[] => [
     label: "KSEAB 2nd PUC",
     items: [
       { title: "PUC Overview", url: "/puc", icon: Home },
-      { title: "Guides & Jeevith Notes", url: "/puc/guides", icon: BookOpenCheck, isNew: true },
+      { title: "Guides & Jeevith Notes", url: "/puc/guides", icon: BookOpenCheck },
       { title: "Subjects & Syllabus", url: "/puc/subjects", icon: BookOpen },
       { title: "Practical Scheme", url: "/puc/practicals", icon: FlaskConical },
-      { title: "PYQs with Answers", url: "/puc/pyq", icon: FileCheck, isNew: true },
+      { title: "PYQs with Answers", url: "/puc/pyq", icon: FileCheck },
       { title: "Question Papers Library", url: "/puc/question-papers", icon: FileText },
       { title: "Question Banks", url: "/puc/question-banks", icon: BookOpenCheck },
-      { title: "MCQ Practice Tests", url: "/puc/practice-tests", icon: Target, isNew: true },
+      { title: "MCQ Practice Tests", url: "/puc/practice-tests", icon: Target },
       { title: "Marks Calculator", url: "/puc/marks-calculator", icon: Calculator },
-      { title: "Student Reviews & Love", url: "/student-reviews", icon: Heart, isNew: true },
+      { title: "Student Reviews & Love", url: "/student-reviews", icon: Heart },
     ],
   },
   {
@@ -259,12 +258,7 @@ function SidebarNavItem({
           onClick={() => {
             if (isMobile) setOpenMobile(false)
           }}
-          className={({ isActive }) =>
-            `flex items-center gap-2.5 rounded-md px-3 py-1.5 transition-all duration-150 group relative ${isActive
-              ? "pill-indicator bg-sidebar-accent text-sidebar-accent-foreground font-semibold"
-              : "text-sidebar-foreground/75 hover:bg-sidebar-accent/70 hover:text-sidebar-foreground"
-            }`
-          }
+          className="flex items-center gap-2.5 rounded-md px-3 py-1.5 group relative text-sidebar-foreground/75 hover:bg-sidebar-accent/70 hover:text-sidebar-foreground aria-[current=page]:shadow-[inset_3px_0_hsl(var(--primary))] aria-[current=page]:bg-[var(--action-blue)] aria-[current=page]:text-white aria-[current=page]:font-semibold transition-colors"
         >
           <item.icon className="h-4 w-4 flex-shrink-0 text-sidebar-foreground/60 group-hover:text-sidebar-foreground transition-colors duration-150" />
           {state !== "collapsed" && (
@@ -273,11 +267,6 @@ function SidebarNavItem({
               {item.underDevelopment && (
                 <Badge variant="secondary" className="text-[9px] px-1.5 py-0 h-4 bg-muted text-muted-foreground border-border/80 font-mono shrink-0">
                   BETA
-                </Badge>
-              )}
-              {item.isNew && (
-                <Badge variant="secondary" className="text-[9px] px-1.5 py-0 h-4 bg-primary/10 text-primary border border-primary/20 font-mono shrink-0">
-                  NEW
                 </Badge>
               )}
             </div>
@@ -405,7 +394,7 @@ export function AppSidebar({ onUnlockClick }: { onUnlockClick?: () => void }) {
           <SidebarGroup key={section.label} className="py-1">
             {state !== "collapsed" && (
               <SidebarGroupLabel className="px-3 py-1 mb-0.5">
-                <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider font-mono">
+                <span className="text-xs font-medium text-muted-foreground">
                   {section.label}
                 </span>
               </SidebarGroupLabel>

@@ -407,7 +407,7 @@ export default function PucQuestionBankTest() {
   // ==================== VIEW 1: SETUP (HOME) ====================
   const renderSetup = () => (
     <div className="space-y-7 sm:space-y-8">
-      <section className="border-b border-border pb-6 sm:pb-7">
+      <section className="cobalt-panel cobalt-heading border-b border-border pb-6 sm:pb-7">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-sm font-medium text-muted-foreground">KSEAB 2nd PUC preparation</p>
           <Link
@@ -599,7 +599,7 @@ export default function PucQuestionBankTest() {
                     key={ch.chapterNumber}
                     type="button"
                     onClick={() => toggleChapter(ch.chapterNumber)}
-                    className={`flex items-center justify-between rounded-md border px-3 py-2 text-left text-sm ${
+                    className={`flex min-w-0 gap-2 items-center justify-between rounded-md border px-3 py-2 text-left text-sm ${
                       isSel ? "border-primary bg-primary/10" : "bg-background hover:border-primary/40"
                     }`}
                   >
@@ -728,7 +728,7 @@ export default function PucQuestionBankTest() {
 
     return (
       <div className="space-y-5">
-        <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b pb-4">
+        <header className="cobalt-panel cobalt-heading flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b pb-4">
           <div className="min-w-0">
             <p className="text-xs sm:text-sm text-muted-foreground truncate">{testTitle}</p>
             <h1 className="mt-0.5 sm:mt-1 text-lg sm:text-xl font-semibold">

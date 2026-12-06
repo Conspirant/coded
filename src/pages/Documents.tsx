@@ -151,7 +151,7 @@ const Documents = () => {
         url="https://kcetcoded.dev/documents"
         keywords="KCET documents required, KCET counseling documents, KCET admission documents list, KCET 2026 document checklist, KEA counseling documents, KCET category certificate"
       />
-      <div className="space-y-2">
+      <div className="cobalt-panel cobalt-heading space-y-2">
         <h1 className="text-3xl font-bold tracking-tight">Documents</h1>
         <p className="text-foreground/70">Complete list of documents required for KCET/UG-NEET 2025 admission process.</p>
       </div>

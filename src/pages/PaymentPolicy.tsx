@@ -14,8 +14,8 @@ const PaymentPolicy = () => {
             />
             
             {/* Header */}
-            <div className="text-center space-y-4">
-                <h1 className="text-4xl font-bold tracking-tight">Payment & Refund Policy</h1>
+            <div className="cobalt-panel cobalt-heading cobalt-editorial text-center space-y-4">
+                <h1 className="text-3xl font-bold tracking-tight">Payment & Refund Policy</h1>
                 <p className="text-muted-foreground">
                     Last Updated: {lastUpdated}
                 </p>

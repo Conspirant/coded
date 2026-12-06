@@ -1,5 +1,6 @@
 import { SEO } from "@/components/SEO"
-import { useState, useEffect, useMemo, useCallback } from "react"
+import { useState, useEffect, useMemo, useCallback, useRef } from "react"
+import { motion } from "framer-motion"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -32,7 +33,8 @@ import {
   Zap,
   Compass,
   Megaphone,
-  X
+  X,
+  Share2
 } from "lucide-react"
 import { Link } from "react-router-dom"
 import { Badge } from "@/components/ui/badge"
@@ -102,10 +104,70 @@ const getGreeting = () => {
   return "Good evening"
 }
 
+function AnimatedNumber({ value }: { value: number }) {
+  const [display, setDisplay] = useState(value)
+  useEffect(() => {
+    let raf = 0
+    const start = performance.now()
+    const duration = 650
+    const from = Math.round(value * 0.65)
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / duration)
+      const eased = 1 - Math.pow(1 - t, 3)
+      setDisplay(Math.round(from + (value - from) * eased))
+      if (t < 1) raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [value])
+  return <>{display.toLocaleString("en-IN")}</>
+}
+
+/** Read CSS custom properties for theme-aware Recharts styling.
+ *  CSS vars store raw HSL triplets (e.g. "220 16% 90%"), so we wrap them. */
+function useChartTheme() {
+  const hsl = (raw: string, fallback: string) => {
+    const v = raw.trim()
+    return v ? `hsl(${v})` : fallback
+  }
+
+  const [colors, setColors] = useState({
+    grid: "hsl(220 16% 90%)",
+    tick: "hsl(220 10% 46%)",
+    tooltipBg: "#ffffff",
+    tooltipBorder: "hsl(220 16% 88%)",
+    tooltipFg: "hsl(224 32% 12%)",
+  })
+  const ref = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const update = () => {
+      const root = ref.current ?? document.documentElement
+      const s = getComputedStyle(root)
+      setColors({
+        grid: hsl(s.getPropertyValue("--chart-grid"), "hsl(220 16% 90%)"),
+        tick: hsl(s.getPropertyValue("--chart-tick"), "hsl(220 10% 46%)"),
+        tooltipBg: hsl(s.getPropertyValue("--chart-tooltip-bg"), "#ffffff"),
+        tooltipBorder: hsl(s.getPropertyValue("--chart-tooltip-border"), "hsl(220 16% 88%)"),
+        tooltipFg: hsl(s.getPropertyValue("--foreground"), "hsl(224 32% 12%)"),
+      })
+    }
+    update()
+    // Re-read on theme toggle (class change on <html>)
+    const observer = new MutationObserver(update)
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] })
+    return () => observer.disconnect()
+  }, [])
+
+  return { colors, ref }
+}
+
 const Dashboard = () => {
   const [stats, setStats] = useState<DataStats | null>(null)
   const [loading, setLoading] = useState(true)
   const { examMode, setExamMode } = useExamMode()
+  const { colors: chartColors, ref: chartRef } = useChartTheme()
+  const [selectedSection, setSelectedSection] = useState<string>("All")
 
   // Admin Configured Greeting Suffix
   const [adminGreeting, setAdminGreeting] = useState<string>(() => {
@@ -271,58 +333,40 @@ const Dashboard = () => {
   const targetCount = useMemo(() => matchedColleges.filter(m => m.status === "Target").length, [matchedColleges])
   const dreamCount = useMemo(() => matchedColleges.filter(m => m.status === "Dream").length, [matchedColleges])
 
-  const actionCategories = useMemo(() => [
-    {
-      id: "predictors",
-      title: "Predictors & Simulators",
-      items: [
-        { title: "Cutoff Predictor", desc: "Predict Round 1, Round 2 & Round 3 cutoff shifts", icon: Sparkles, href: "/cutoff-predictor", metric: "2026 Model" },
-        { title: "Mock Seat Simulator", desc: "Simulate option entry allotment", icon: Target, href: "/mock-simulator", metric: "KEA Engine" },
-        { title: "Round Tracker", desc: "Track R1, R2 & R3 cutoff shifts", icon: Bell, href: "/round-tracker", metric: "Live Rounds" },
-        { title: "College Compare", desc: "Side-by-side college comparison", icon: Layers, href: "/college-compare", metric: "3-Way Stats" },
-      ]
-    },
-    {
-      id: "cutoffs",
-      title: "Cutoffs & Analytics",
-      items: [
-        { title: "Cutoff Explorer", desc: "Filter GM, 2A, SC/ST cutoff ranks", icon: BarChart3, href: "/cutoff-explorer", metric: "Official KEA" },
-        { title: "Cutoff Trends", desc: "Year-over-year rank line charts", icon: TrendingUp, href: "/cutoff-trends", metric: "2022-2025" },
-        { title: "Hidden Gems", desc: "High ROI colleges with low cutoffs", icon: Star, href: "/hidden-gems", metric: "Top Value" },
-      ]
-    },
-    {
-      id: "practice",
-      title: "Practice & Preparation",
-      items: [
-        { title: "Daily Challenge", desc: "5-question daily CET physics/chem/math quiz", icon: Flame, href: "/daily-challenge", metric: "Streak Active" },
-        { title: "Cutoff Clash", desc: "Higher or Lower college cutoff game", icon: Sword, href: "/cutoff-clash", metric: "Fun Quiz" },
-        { title: "PYQ Mock Tests", desc: "Previous year question timed tests", icon: BookOpen, href: "/pyq-test", metric: "Real Papers" },
-        { title: "Document Assistant", desc: "Mock document verification checklist", icon: CheckCircle2, href: "/document-verification", metric: "KEA Ready" },
-      ]
-    },
-    {
-      id: "transit",
-      title: "Transit & Guidance",
-      items: [
-        { title: "Metro Mapper", desc: "Namma Metro stations near campuses", icon: Train, href: "/metro-mapper", metric: "Purple/Green" },
-        { title: "BMTC Route Finder", desc: "Bus routes to engineering colleges", icon: Bus, href: "/bmtc-mapper", metric: "Direct Routes" },
-        { title: "Info Centre", desc: "KEA rules, document codes & guidelines", icon: Building2, href: "/info-centre", metric: "Policy" },
-        { title: "CET News & Updates", desc: "Latest counseling notifications", icon: Bell, href: "/cet-news", metric: "Real-time" },
-      ]
-    }
+  // Flat feature list — replaces nested category cards
+  const allFeatures = useMemo(() => [
+    { title: "Cutoff Predictor", desc: "Predict R1–R3 cutoff shifts", icon: Sparkles, href: "/cutoff-predictor", section: "Predictors" },
+    { title: "Mock Seat Simulator", desc: "Simulate option entry allotment", icon: Target, href: "/mock-simulator", section: "Predictors" },
+    { title: "Round Tracker", desc: "Track R1, R2 & R3 cutoff shifts", icon: Bell, href: "/round-tracker", section: "Predictors" },
+    { title: "College Compare", desc: "Side-by-side college comparison", icon: Layers, href: "/college-compare", section: "Predictors" },
+    { title: "Cutoff Explorer", desc: "Filter GM, 2A, SC/ST cutoff ranks", icon: BarChart3, href: "/cutoff-explorer", section: "Analytics" },
+    { title: "Cutoff Trends", desc: "Year-over-year rank line charts", icon: TrendingUp, href: "/cutoff-trends", section: "Analytics" },
+    { title: "Hidden Gems", desc: "High ROI colleges with low cutoffs", icon: Star, href: "/hidden-gems", section: "Analytics" },
+    { title: "Daily Challenge", desc: "5-question daily CET quiz", icon: Flame, href: "/daily-challenge", section: "Practice" },
+    { title: "Cutoff Clash", desc: "Higher or Lower cutoff game", icon: Sword, href: "/cutoff-clash", section: "Practice" },
+    { title: "PYQ Mock Tests", desc: "Previous year timed tests", icon: BookOpen, href: "/pyq-test", section: "Practice" },
+    { title: "Document Assistant", desc: "Mock verification checklist", icon: CheckCircle2, href: "/document-verification", section: "Practice" },
+    { title: "Metro Mapper", desc: "Namma Metro near campuses", icon: Train, href: "/metro-mapper", section: "Guidance" },
+    { title: "BMTC Route Finder", desc: "Bus routes to colleges", icon: Bus, href: "/bmtc-mapper", section: "Guidance" },
+    { title: "Info Centre", desc: "KEA rules & guidelines", icon: Building2, href: "/info-centre", section: "Guidance" },
+    { title: "CET News", desc: "Latest counseling notifications", icon: Bell, href: "/cet-news", section: "Guidance" },
   ], [])
+
+  const featureSections = useMemo(() => {
+    const order = ["Predictors", "Analytics", "Practice", "Guidance"]
+    return order.map(s => ({ name: s, items: allFeatures.filter(f => f.section === s) }))
+  }, [allFeatures])
 
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
-        <div className="h-6 w-6 rounded-full border-2 border-indigo-500/30 border-t-indigo-500 animate-spin" />
+        <div className="h-5 w-5 rounded-full border-2 border-primary/30 border-t-primary animate-spin" />
       </div>
     )
   }
 
   return (
-    <div className="space-y-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-foreground font-sans animate-scale-in">
+    <div ref={chartRef} className="admissions-dashboard space-y-8 max-w-7xl mx-auto px-0 sm:px-3 lg:px-5 py-3 text-foreground font-sans animate-scale-in">
       <SEO
         title="KCET 2026 Dashboard – KCET Coded"
         description="Structured, high-performance counseling dashboard for KCET."
@@ -330,58 +374,66 @@ const Dashboard = () => {
       />
 
       {/* ===================================================================
-          SECTION 1: HERO HEADER & EXAM MODE WORKSPACE
+          SECTION 1: WORKSPACE HEADER & METRICS STRIP
          =================================================================== */}
-      <div className="p-6 rounded-2xl border border-border/40 bg-card/60 backdrop-blur-md shadow-sm space-y-6">
-        <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="space-y-6">
+        <div className="dashboard-masthead flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2 mb-1.5">
-              <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-                KCET 2026 Counseling Workspace
-              </span>
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-              {getGreeting()}, <span className="text-primary font-black">{adminGreeting}</span>
+            <span className="text-xs font-medium text-muted-foreground block mb-1.5">
+              {getGreeting()}, {adminGreeting}
+            </span>
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-foreground">
+              KCET counselling
             </h1>
-            <p className="text-xs sm:text-sm text-muted-foreground mt-1.5 leading-relaxed max-w-3xl">
+            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed max-w-2xl mt-1">
               {devMessageEnabled && devMessage
                 ? devMessage
-                : "Real-time rank predictions, seat odds, cutoff analytics & option entry tools."}
+                : "Find colleges by rank, check closing ranks and plan your options."}
             </p>
           </div>
-        </header>
+          <div className="flex items-center gap-2 flex-wrap shrink-0">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              className="h-8 px-3 text-xs font-medium"
+              onClick={() => {
+                const summary = `KCET 2026 Plan — Rank #${profile.rank.toLocaleString("en-IN")} (${profile.category}, ${profile.preferredStream}): ${safeCount} Safe, ${targetCount} Target, ${dreamCount} Dream colleges. Planned on https://kcetcoded.dev`
+                if (navigator.clipboard) {
+                  navigator.clipboard.writeText(summary)
+                  toast.success("Family summary copied to clipboard", {
+                    description: "Ready to paste in WhatsApp or share with parents."
+                  })
+                }
+              }}
+            >
+              <Share2 className="h-3.5 w-3.5 mr-1.5" />
+              Share Plan
+            </Button>
+            <Button asChild size="sm" className="h-8 px-3.5 text-xs font-semibold">
+              <Link to="/college-predictor">Find colleges</Link>
+            </Button>
+            <Button asChild variant="outline" size="sm" className="h-8 px-3.5 text-xs font-medium">
+              <Link to="/cutoff-explorer">Check cutoffs</Link>
+            </Button>
+          </div>
+        </div>
 
-        {/* METRICS STRIP */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 border-t border-border/40">
-          <div className="p-3 rounded-xl border border-border/40 bg-background/40 flex items-center justify-between">
-            <div>
-              <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">Cutoff Records</p>
-              <p className="text-base font-extrabold font-mono text-foreground">{(stats?.totalRecords || 240804).toLocaleString('en-IN')}</p>
+        {/* METRICS STRIP — unified hairline-divided bar with animated counters */}
+        <div className="cobalt-panel grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-border border border-border rounded-xl bg-card overflow-hidden">
+          {[
+            { label: "Cutoff Records", value: stats?.totalRecords || 240804, isNum: true },
+            { label: "Institutes Covered", value: stats?.totalColleges || 269, isNum: true },
+            { label: "Branches & Streams", value: stats?.totalBranches || 525, isNum: true },
+            { label: "Dataset Archive", value: "2023 – 2026", isNum: false },
+          ].map(m => (
+            <div key={m.label} className="px-4 py-3.5 hover:bg-muted/30 transition-colors">
+              <p className="text-xs font-medium text-muted-foreground">{m.label}</p>
+              <p className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground mt-0.5 tabular-nums">
+                {m.isNum ? <AnimatedNumber value={m.value as number} /> : m.value}
+              </p>
             </div>
-            <Database className="h-4 w-4 text-primary/70" />
-          </div>
-          <div className="p-3 rounded-xl border border-border/40 bg-background/40 flex items-center justify-between">
-            <div>
-              <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">Karnataka Institutes</p>
-              <p className="text-base font-extrabold font-mono text-foreground">{(stats?.totalColleges || 269).toLocaleString('en-IN')}</p>
-            </div>
-            <GraduationCap className="h-4 w-4 text-emerald-400" />
-          </div>
-          <div className="p-3 rounded-xl border border-border/40 bg-background/40 flex items-center justify-between">
-            <div>
-              <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">Branches & Streams</p>
-              <p className="text-base font-extrabold font-mono text-foreground">{(stats?.totalBranches || 525).toLocaleString('en-IN')}</p>
-            </div>
-            <BookOpen className="h-4 w-4 text-amber-400" />
-          </div>
-          <div className="p-3 rounded-xl border border-border/40 bg-background/40 flex items-center justify-between">
-            <div>
-              <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">Cutoff Dataset</p>
-              <p className="text-base font-extrabold font-mono text-foreground">2023 - 2026</p>
-            </div>
-            <Calendar className="h-4 w-4 text-cyan-400" />
-          </div>
+          ))}
         </div>
       </div>
 
@@ -391,60 +443,40 @@ const Dashboard = () => {
       {/* ===================================================================
           SECTION 2: CORE COUNSELING TOOLS
          =================================================================== */}
-      <section className="space-y-3">
-        <div className="flex items-center justify-between">
-          <h2 className="text-base font-bold tracking-tight flex items-center gap-2">
-            <Zap className="h-4 w-4 text-primary" />
-            Core Counseling Tools
+      <section className="space-y-4">
+        <div className="flex flex-wrap gap-2 items-center justify-between">
+          <h2 className="text-lg font-semibold tracking-tight text-foreground">
+            Counselling tools
           </h2>
         </div>
 
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            {
-              title: "Rank Predictor",
-              desc: "Estimate your KCET rank based on your marks.",
-              icon: Calculator,
-              href: "/rank-predictor"
-            },
-            {
-              title: "College Predictor",
-              desc: "Find eligible colleges matching your rank & category.",
-              icon: Target,
-              href: "/college-predictor"
-            },
-            {
-              title: "Fee Calculator",
-              desc: "Tuition fees, scholarships, and 4-year cost breakdown.",
-              icon: FileText,
-              href: "/fee-calculator"
-            },
-            {
-              title: "AI Counselor",
-              desc: "Ask questions about KEA rules, options & choices.",
-              icon: Bot,
-              href: "/ai-counselor"
-            }
-          ].map((item) => (
-            <Link
+            { title: "Rank Predictor", desc: "Estimate KCET rank from marks & PCM boards.", icon: Calculator, href: "/rank-predictor" },
+            { title: "College Predictor", desc: "Match eligible colleges by rank & quota.", icon: Target, href: "/college-predictor" },
+            { title: "Fee Calculator", desc: "Tuition, university & 4-year cost breakdown.", icon: FileText, href: "/fee-calculator" },
+            { title: "TesselBot Assistant", desc: "Query KEA rules, cutoffs & seat options.", icon: Bot, href: "/ai-counselor" },
+          ].map((item, idx) => (
+            <motion.div
               key={item.title}
-              to={item.href}
-              className="p-4 rounded-xl border border-border/40 bg-card/50 hover:bg-card hover:border-primary/40 transition-all group flex flex-col justify-between cursor-pointer space-y-3 shadow-sm"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.25, delay: idx * 0.04, ease: [0.22, 1, 0.36, 1] }}
             >
-              <div className="space-y-1.5">
-                <div className="flex items-center justify-between">
-                  <div className="p-2 rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
-                    <item.icon className="h-4 w-4" />
-                  </div>
-                  <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-transform" />
+              <Link
+                to={item.href}
+                className="group h-full px-4 py-3.5 rounded-lg bg-card border border-border hover:border-primary/60 focus-visible:border-primary transition-colors flex flex-col justify-between gap-3"
+              >
+                <div className="flex flex-wrap gap-2 items-center justify-between">
+                  <item.icon className="h-4 w-4 text-muted-foreground group-hover:text-foreground transition-colors" />
+                  <ChevronRight className="h-3.5 w-3.5 text-muted-foreground/50 group-hover:text-foreground group-hover:translate-x-0.5 transition-all" />
                 </div>
-                <h3 className="font-bold text-sm text-foreground group-hover:text-primary transition-colors">{item.title}</h3>
-                <p className="text-xs text-muted-foreground leading-relaxed">{item.desc}</p>
-              </div>
-              <span className="text-[11px] font-semibold text-primary flex items-center gap-1 pt-1">
-                Open Tool <ArrowRight className="h-3 w-3" />
-              </span>
-            </Link>
+                <div>
+                  <h3 className="font-semibold text-sm text-foreground">{item.title}</h3>
+                  <p className="text-xs text-muted-foreground leading-relaxed mt-1">{item.desc}</p>
+                </div>
+              </Link>
+            </motion.div>
           ))}
         </div>
       </section>
@@ -452,33 +484,31 @@ const Dashboard = () => {
       {/* ===================================================================
           SECTION 3: ADMISSION ODDS ENGINE & PROFILE
          =================================================================== */}
-      <section className="space-y-4">
-        <div className="flex items-center justify-between">
-          <h2 className="text-base font-bold flex items-center gap-2">
+      <section className="space-y-5">
+        <div className="flex flex-wrap gap-2 items-center justify-between">
+          <h2 className="text-lg font-bold flex items-center gap-2">
             <Compass className="h-4 w-4 text-primary" />
-            Personalized Admission Engine
+            Admission Engine
           </h2>
-          <Badge variant="outline" className="text-[10px] font-mono border-border/40">
-            Live Category Match
-          </Badge>
+          <span className="text-[10px] font-mono text-muted-foreground">Live Category Match</span>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-12">
+        <div className="grid grid-cols-1 gap-4 lg:gap-6 lg:grid-cols-12">
           {/* Profile Inputs (5 cols) */}
-          <Card className="border-border/40 bg-card/60 sm:col-span-5 shadow-sm">
-            <CardHeader className="pb-3">
-              <div className="flex items-center justify-between">
-                <CardTitle className="text-sm font-bold flex items-center gap-1.5">
+          <Card className="border-border bg-card lg:col-span-5 shadow-sm rounded-2xl">
+            <CardHeader className="pb-4">
+              <div className="flex flex-wrap gap-2 items-center justify-between">
+                <CardTitle className="text-sm font-bold flex items-center gap-2">
                   <Target className="h-3.5 w-3.5 text-primary" />
-                  Target Profile
+                  Your Profile
                 </CardTitle>
-                <span className="text-[10px] font-mono text-emerald-400 font-bold">Saved</span>
+                <span className="text-[10px] font-medium text-emerald-600 dark:text-emerald-400">Saved</span>
               </div>
-              <CardDescription className="text-[11px]">Set rank & category for real odds.</CardDescription>
+              <CardDescription className="text-xs">Set rank & category for personalized odds.</CardDescription>
             </CardHeader>
 
-            <CardContent className="space-y-3.5">
-              <div className="space-y-1">
+            <CardContent className="space-y-4">
+              <div className="space-y-1.5">
                 <div className="flex justify-between items-center text-xs">
                   <Label className="text-muted-foreground font-medium">Rank ({examMode})</Label>
                   <span className="font-mono font-bold text-primary">#{profile.rank.toLocaleString('en-IN')}</span>
@@ -487,17 +517,17 @@ const Dashboard = () => {
                   type="number"
                   value={profile.rank}
                   onChange={e => updateProfile({ rank: parseInt(e.target.value) || 1 })}
-                  className="font-mono bg-background/50 border-border/50 h-8 text-xs"
+                  className="font-mono bg-background border-border h-9 text-sm"
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-2">
-                <div className="space-y-1">
-                  <Label className="text-[11px] text-muted-foreground">Category</Label>
+              <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-3">
+                <div className="space-y-1.5">
+                  <Label className="text-xs text-muted-foreground">Category</Label>
                   <select
                     value={profile.category}
                     onChange={e => updateProfile({ category: e.target.value })}
-                    className="w-full h-8 rounded-md border border-border/50 bg-background/50 px-2 text-xs font-semibold text-foreground"
+                    className="min-w-0 max-w-full w-full h-10 rounded-lg border border-border bg-background px-3 text-sm font-medium text-foreground"
                   >
                     {["GM", "2AG", "2BG", "3AG", "3BG", "SCG", "STG", "1G", "GMK", "GMR"].map(c => (
                       <option key={c} value={c} className="bg-background text-foreground">{c}</option>
@@ -505,12 +535,12 @@ const Dashboard = () => {
                   </select>
                 </div>
 
-                <div className="space-y-1">
-                  <Label className="text-[11px] text-muted-foreground">Stream</Label>
+                <div className="space-y-1.5">
+                  <Label className="text-xs text-muted-foreground">Stream</Label>
                   <select
                     value={profile.preferredStream}
                     onChange={e => updateProfile({ preferredStream: e.target.value })}
-                    className="w-full h-8 rounded-md border border-border/50 bg-background/50 px-2 text-xs font-semibold text-foreground"
+                    className="min-w-0 max-w-full w-full h-10 rounded-lg border border-border bg-background px-3 text-sm font-medium text-foreground"
                   >
                     <option value="CSE" className="bg-background text-foreground">CSE & Allied</option>
                     <option value="ECE" className="bg-background text-foreground">ECE / EEE</option>
@@ -521,94 +551,111 @@ const Dashboard = () => {
               </div>
 
               {/* Summary Bar */}
-              <div className="p-3 rounded-lg border border-border/40 bg-secondary/30 space-y-2 text-xs">
-                <div className="flex justify-between items-center text-[11px]">
-                  <span className="text-muted-foreground">Band:</span>
+              <div className="p-4 rounded-xl border border-border bg-muted/50 space-y-3 text-xs">
+                <div className="flex flex-wrap gap-2 justify-between items-center">
+                  <span className="text-muted-foreground">Rank Band</span>
                   <span className="font-semibold text-foreground">{getRankBand(profile.rank)}</span>
                 </div>
-                <div className="space-y-1 pt-1 border-t border-border/40 text-[10px]">
-                  <div className="flex justify-between text-muted-foreground font-mono">
-                    <span>Safe: {safeCount}</span>
-                    <span>Target: {targetCount}</span>
-                    <span>Dream: {dreamCount}</span>
+                <div className="space-y-2 pt-2 border-t border-border">
+                  <div className="flex flex-wrap gap-x-3 gap-y-1 justify-between text-muted-foreground text-[11px]">
+                    <span className="text-emerald-600 dark:text-emerald-400 font-medium">Safe (High): {safeCount}</span>
+                    <span className="text-amber-600 dark:text-amber-400 font-medium">Target (Fair): {targetCount}</span>
+                    <span className="text-rose-600 dark:text-rose-400 font-medium">Dream (Reach): {dreamCount}</span>
                   </div>
-                  <div className="h-1.5 rounded-full bg-border/40 flex overflow-hidden">
-                    <div className="h-full bg-emerald-500/80" style={{ width: `${(safeCount / TOP_KCET_COLLEGES.length) * 100}%` }} />
-                    <div className="h-full bg-amber-500/80" style={{ width: `${(targetCount / TOP_KCET_COLLEGES.length) * 100}%` }} />
-                    <div className="h-full bg-rose-500/80" style={{ width: `${(dreamCount / TOP_KCET_COLLEGES.length) * 100}%` }} />
+                  <div className="h-1.5 rounded-full bg-muted flex overflow-hidden">
+                    <div className="h-full bg-emerald-500 dark:bg-emerald-400" style={{ width: `${(safeCount / TOP_KCET_COLLEGES.length) * 100}%` }} />
+                    <div className="h-full bg-amber-500 dark:bg-amber-400" style={{ width: `${(targetCount / TOP_KCET_COLLEGES.length) * 100}%` }} />
+                    <div className="h-full bg-rose-500 dark:bg-rose-400" style={{ width: `${(dreamCount / TOP_KCET_COLLEGES.length) * 100}%` }} />
                   </div>
                 </div>
               </div>
 
-              <Link to="/college-predictor" className="block pt-0.5">
-                <Button size="sm" className="w-full text-xs h-8 font-semibold gap-1.5 cursor-pointer">
-                  <Search className="h-3 w-3" /> Full College Predictor
+              <Link to="/college-predictor" className="block">
+                <Button size="sm" className="w-full text-sm h-9 font-semibold gap-2 cursor-pointer rounded-xl">
+                  <Search className="h-3.5 w-3.5" /> Full College Predictor
                 </Button>
               </Link>
             </CardContent>
           </Card>
 
           {/* Admission Odds Cards (7 cols) */}
-          <Card className="border-border/40 bg-card/60 sm:col-span-7 shadow-sm flex flex-col justify-between">
-            <CardHeader className="pb-2 border-b border-border/40">
-              <div className="flex items-center justify-between">
+          <Card className="border-border bg-card lg:col-span-7 shadow-sm rounded-2xl flex flex-col justify-between">
+            <CardHeader className="pb-3 border-b border-border/70">
+              <div className="flex flex-wrap gap-2 items-center justify-between">
                 <div>
-                  <CardTitle className="text-sm font-bold flex items-center gap-1.5">
+                  <CardTitle className="text-sm font-bold flex items-center gap-2">
                     <GraduationCap className="h-4 w-4 text-primary" />
                     Matched Institutes
                   </CardTitle>
-                  <CardDescription className="text-[11px]">
+                  <CardDescription className="text-xs mt-0.5">
                     Odds for Rank #{profile.rank.toLocaleString('en-IN')} ({profile.category})
                   </CardDescription>
                 </div>
                 <Link to="/college-predictor">
-                  <Button variant="ghost" size="sm" className="text-xs h-7 text-primary hover:bg-primary/10 gap-1 cursor-pointer">
+                  <Button variant="ghost" size="sm" className="text-xs h-8 text-primary hover:bg-primary/10 gap-1 cursor-pointer">
                     View All <ChevronRight className="h-3 w-3" />
                   </Button>
                 </Link>
               </div>
             </CardHeader>
 
-            <CardContent className="p-3 space-y-2">
+            <CardContent className="p-4 space-y-2.5 flex-1">
               {matchedColleges.slice(0, 4).map((c) => (
-                <div
+                <motion.div
+                  layout
+                  transition={{ type: "spring", stiffness: 360, damping: 32 }}
                   key={c.code}
-                  className="p-2.5 rounded-lg border border-border/40 bg-background/40 hover:border-primary/40 hover:bg-secondary/30 transition-all flex items-center justify-between gap-2 group cursor-pointer"
+                  className="p-3.5 rounded-xl border border-border hover:border-foreground/25 bg-background/50 hover:bg-muted/35 transition-colors flex items-center justify-between gap-3 group"
                 >
-                  <div className="min-w-0 space-y-0.5">
-                    <div className="flex items-center gap-1.5">
-                      <span className="font-mono text-[10px] text-primary font-bold">{c.code}</span>
-                      <span className="text-[10px] text-muted-foreground">• {c.location}</span>
+                  <div className="min-w-0 space-y-1 flex-1">
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono text-[11px] text-primary font-semibold">{c.code}</span>
+                      <span className="text-[11px] text-muted-foreground">· {c.location}</span>
                     </div>
-                    <h3 className="font-semibold text-xs text-foreground group-hover:text-primary transition-colors truncate">{c.name}</h3>
-                    <p className="text-[10px] text-muted-foreground font-mono">
-                      Cutoff: #{c.cutoffRank.toLocaleString('en-IN')}
-                    </p>
+                    <h3 className="font-semibold text-sm text-foreground truncate">{c.name}</h3>
+                    <div className="flex items-center gap-3">
+                      <p className="text-xs text-muted-foreground font-mono tabular-nums">
+                        Cutoff: #{c.cutoffRank.toLocaleString('en-IN')}
+                      </p>
+                      <div className="hidden sm:flex items-center gap-1.5 flex-1 max-w-[110px]">
+                        <div className="h-1 flex-1 rounded-full bg-muted overflow-hidden">
+                          <div
+                            className={`h-full transition-all duration-300 ${
+                              c.status === "Safe"
+                                ? "bg-emerald-500"
+                                : c.status === "Target"
+                                  ? "bg-amber-500"
+                                  : "bg-rose-500"
+                            }`}
+                            style={{ width: `${c.safetyScore}%` }}
+                          />
+                        </div>
+                        <span className="text-[10px] font-mono text-muted-foreground tabular-nums">{c.safetyScore}%</span>
+                      </div>
+                    </div>
                   </div>
 
-                  <div className="shrink-0 flex items-center gap-2">
-                    <Badge
-                      variant="outline"
-                      className={`text-[9px] font-bold ${c.status === "Safe"
-                          ? "border-emerald-500/30 text-emerald-400 bg-emerald-500/10"
-                          : c.status === "Target"
-                            ? "border-amber-500/30 text-amber-400 bg-amber-500/10"
-                            : "border-rose-500/30 text-rose-400 bg-rose-500/10"
-                        }`}
-                    >
+                  <div className="shrink-0 flex items-center gap-2.5">
+                    <span className={`text-[10px] font-semibold font-mono px-2.5 py-0.5 rounded-full border ${
+                      c.status === "Safe"
+                        ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/25"
+                        : c.status === "Target"
+                          ? "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/25"
+                          : "bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/25"
+                    }`}>
                       {c.status}
-                    </Badge>
+                    </span>
                     <Link to={`/college/${c.code}`}>
-                      <Button variant="outline" size="sm" className="h-7 px-2 text-[11px] gap-1 border-border/40 group-hover:border-primary/40 group-hover:bg-primary group-hover:text-primary-foreground transition-all">
+                      <Button variant="outline" size="sm" className="h-8 px-3 text-xs border-border hover:border-foreground/30 transition-all rounded-lg">
                         View
                       </Button>
                     </Link>
                   </div>
-                </div>
+                </motion.div>
               ))}
             </CardContent>
 
-            <div className="px-3 py-2 border-t border-border/40 bg-secondary/20 flex items-center justify-between text-[11px] text-muted-foreground">
+            <div className="px-4 py-3 border-t border-border bg-muted/20 flex items-center justify-between text-xs text-muted-foreground">
               <span>Top 4 matches</span>
               <Link to="/mock-simulator" className="text-primary hover:underline font-semibold flex items-center gap-1">
                 Simulate Option Entry <ArrowRight className="h-3 w-3" />
@@ -619,105 +666,140 @@ const Dashboard = () => {
       </section>
 
       {/* ===================================================================
-          SECTION 4: CATEGORIZED FEATURE SUITE
+          SECTION 4: FEATURE EXPLORATION — FLAT GRID WITH PILL FILTERS
          =================================================================== */}
-      <section className="space-y-4">
-        <div className="border-b border-border/40 pb-2">
-          <h2 className="text-base font-bold tracking-tight">Feature Exploration</h2>
-          <p className="text-xs text-muted-foreground">Explore all tools categorized for counseling & preparation</p>
+      <section className="space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 className="text-lg font-bold tracking-tight">Explore Features</h2>
+            <p className="text-sm text-muted-foreground mt-0.5">All tools for counseling & preparation</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-1 p-1 rounded-full border border-border bg-muted/40">
+            {["All", "Predictors", "Analytics", "Practice", "Guidance"].map(tab => (
+              <button
+                key={tab}
+                onClick={() => setSelectedSection(tab)}
+                className={`relative px-3.5 py-1 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                  selectedSection === tab
+                    ? "text-foreground"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {selectedSection === tab && (
+                  <motion.span
+                    layoutId="dashboard-feature-tab"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    className="absolute inset-0 rounded-full bg-background border border-border/80 shadow-[var(--shadow-subtle)]"
+                  />
+                )}
+                <span className="relative z-10">{tab}</span>
+              </button>
+            ))}
+          </div>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
-          {actionCategories.map((cat) => (
-            <Card key={cat.id} className="border-border/40 bg-card/60 shadow-sm overflow-hidden">
-              <CardHeader className="pb-2.5 border-b border-border/40 bg-secondary/30">
-                <CardTitle className="text-xs font-bold text-foreground flex items-center gap-2 uppercase tracking-wider">
-                  <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-                  {cat.title}
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="p-2.5 grid gap-2">
-                {cat.items.map((item) => (
-                  <Link
-                    key={item.title}
-                    to={item.href}
-                    className="group block p-2.5 rounded-lg border border-white/5 bg-background/40 hover:bg-primary/10 hover:border-primary/40 transition-all duration-150 cursor-pointer"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        <div className="p-1.5 rounded-md bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors shrink-0">
-                          <item.icon className="h-3.5 w-3.5" />
-                        </div>
-                        <div className="truncate">
-                          <div className="flex items-center gap-1.5">
-                            <h3 className="font-semibold text-xs text-foreground group-hover:text-primary transition-colors truncate">
-                              {item.title}
-                            </h3>
-                            <Badge variant="outline" className="text-[8px] font-mono border-white/10 text-muted-foreground px-1 py-0">
-                              {item.metric}
-                            </Badge>
-                          </div>
-                          <p className="text-[10px] text-muted-foreground truncate">{item.desc}</p>
-                        </div>
-                      </div>
-
-                      <ChevronRight className="h-3.5 w-3.5 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-transform shrink-0" />
-                    </div>
-                  </Link>
-                ))}
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+        {(selectedSection === "All" ? featureSections : featureSections.filter(s => s.name === selectedSection)).map(section => (
+          <div key={section.name} className="space-y-3">
+            <h3 className="text-[11px] font-mono font-semibold text-muted-foreground uppercase tracking-wider">{section.name}</h3>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {section.items.map(item => (
+                <Link
+                  key={item.title}
+                  to={item.href}
+                  className="group flex items-center gap-3 p-3.5 rounded-xl bg-card border border-border hover:border-foreground/25 hover:bg-muted/25 transition-all duration-150"
+                >
+                  <item.icon className="h-4 w-4 text-muted-foreground group-hover:text-foreground transition-colors shrink-0" />
+                  <div className="min-w-0 flex-1">
+                    <h4 className="font-semibold text-sm text-foreground truncate">{item.title}</h4>
+                    <p className="text-[11px] text-muted-foreground truncate">{item.desc}</p>
+                  </div>
+                  <ChevronRight className="h-3.5 w-3.5 text-muted-foreground/40 group-hover:text-foreground group-hover:translate-x-0.5 transition-all shrink-0" />
+                </Link>
+              ))}
+            </div>
+          </div>
+        ))}
       </section>
 
       {/* ===================================================================
-          SECTION 5: VISUAL ANALYTICS (RECHARTS) & POLL
+          SECTION 5: VISUAL ANALYTICS (RECHARTS) — THEME-AWARE
          =================================================================== */}
-      <section className="space-y-4">
-        <div className="grid gap-4 sm:grid-cols-2">
-          <Card className="border-border/40 bg-card/60 shadow-sm">
-            <CardHeader className="pb-2 border-b border-border/40">
-              <CardTitle className="text-xs font-bold flex items-center gap-2">
-                <TrendingUp className="h-3.5 w-3.5 text-primary" />
+      <section className="space-y-5">
+        <div className="grid gap-6 sm:grid-cols-2">
+          <Card className="border-border bg-card shadow-sm rounded-2xl">
+            <CardHeader className="pb-3 border-b border-border/70">
+              <CardTitle className="text-sm font-bold flex items-center gap-2">
+                <TrendingUp className="h-4 w-4 text-primary" />
                 Multi-Year Cutoff Trends
               </CardTitle>
             </CardHeader>
             <CardContent className="pt-3">
-              <div className="h-[200px] w-full">
+              <div className="h-[220px] w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <AreaChart data={TREND_BRANCH_DATA} margin={{ top: 5, right: 10, left: -20, bottom: 5 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
-                    <XAxis dataKey="year" tick={{ fill: "rgba(255,255,255,0.5)", fontSize: 10 }} />
-                    <YAxis tick={{ fill: "rgba(255,255,255,0.4)", fontSize: 9 }} />
-                    <RechartsTooltip contentStyle={{ backgroundColor: "#090d16", borderColor: "rgba(255,255,255,0.1)", borderRadius: "6px", fontSize: "10px" }} />
-                    <Legend wrapperStyle={{ fontSize: "10px" }} />
-                    <Area type="monotone" dataKey="CSE" stroke="#6366f1" fill="#6366f1" fillOpacity={0.15} strokeWidth={2} />
-                    <Area type="monotone" dataKey="ECE" stroke="#06b6d4" fill="#06b6d4" fillOpacity={0.15} strokeWidth={2} />
+                    <defs>
+                      <linearGradient id="cseGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%" stopColor="#6366f1" stopOpacity={0.28} />
+                        <stop offset="95%" stopColor="#6366f1" stopOpacity={0.0} />
+                      </linearGradient>
+                      <linearGradient id="eceGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%" stopColor="#06b6d4" stopOpacity={0.25} />
+                        <stop offset="95%" stopColor="#06b6d4" stopOpacity={0.0} />
+                      </linearGradient>
+                    </defs>
+                    <CartesianGrid strokeDasharray="3 3" stroke={chartColors.grid} vertical={false} />
+                    <XAxis dataKey="year" tick={{ fill: chartColors.tick, fontSize: 11 }} axisLine={false} tickLine={false} />
+                    <YAxis tick={{ fill: chartColors.tick, fontSize: 10 }} axisLine={false} tickLine={false} />
+                    <RechartsTooltip
+                      contentStyle={{
+                        backgroundColor: chartColors.tooltipBg,
+                        borderColor: chartColors.tooltipBorder,
+                        borderRadius: "10px",
+                        fontSize: "11px",
+                        color: chartColors.tooltipFg,
+                        boxShadow: "0 6px 20px rgba(0,0,0,0.08)"
+                      }}
+                      itemStyle={{ color: chartColors.tooltipFg }}
+                      labelStyle={{ color: chartColors.tooltipFg, fontWeight: 700, marginBottom: "4px" }}
+                    />
+                    <Legend wrapperStyle={{ fontSize: "11px" }} />
+                    <Area type="monotone" dataKey="CSE" stroke="#6366f1" fill="url(#cseGrad)" strokeWidth={2} />
+                    <Area type="monotone" dataKey="ECE" stroke="#06b6d4" fill="url(#eceGrad)" strokeWidth={2} />
                   </AreaChart>
                 </ResponsiveContainer>
               </div>
             </CardContent>
           </Card>
 
-          <Card className="border-border/40 bg-card/60 shadow-sm">
-            <CardHeader className="pb-2 border-b border-border/40">
-              <CardTitle className="text-xs font-bold flex items-center gap-2">
-                <BarChart3 className="h-3.5 w-3.5 text-purple-400" />
+          <Card className="border-border bg-card shadow-sm rounded-2xl">
+            <CardHeader className="pb-3 border-b border-border/70">
+              <CardTitle className="text-sm font-bold flex items-center gap-2">
+                <BarChart3 className="h-4 w-4 text-purple-600 dark:text-purple-400" />
                 Engineering Stream Intake
               </CardTitle>
             </CardHeader>
             <CardContent className="pt-3">
-              <div className="h-[200px] w-full">
+              <div className="h-[220px] w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={BRANCH_POPULARITY} layout="vertical" margin={{ top: 5, right: 10, left: 15, bottom: 5 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
-                    <XAxis type="number" tick={{ fill: "rgba(255,255,255,0.4)", fontSize: 9 }} />
-                    <YAxis type="category" dataKey="name" tick={{ fill: "rgba(255,255,255,0.6)", fontSize: 9 }} width={100} />
-                    <RechartsTooltip contentStyle={{ backgroundColor: "#090d16", borderColor: "rgba(255,255,255,0.1)", borderRadius: "6px", fontSize: "10px" }} />
-                    <Bar dataKey="count" radius={[0, 4, 4, 0]}>
+                    <CartesianGrid strokeDasharray="3 3" stroke={chartColors.grid} />
+                    <XAxis type="number" tick={{ fill: chartColors.tick, fontSize: 10 }} />
+                    <YAxis type="category" dataKey="name" tick={{ fill: chartColors.tick, fontSize: 10 }} width={100} />
+                    <RechartsTooltip
+                      contentStyle={{
+                        backgroundColor: chartColors.tooltipBg,
+                        borderColor: chartColors.tooltipBorder,
+                        borderRadius: "10px",
+                        fontSize: "11px",
+                        color: chartColors.tooltipFg,
+                        boxShadow: "0 6px 20px rgba(0,0,0,0.08)"
+                      }}
+                      itemStyle={{ color: chartColors.tooltipFg }}
+                      labelStyle={{ color: chartColors.tooltipFg, fontWeight: 700, marginBottom: "4px" }}
+                    />
+                    <Bar dataKey="count" radius={[0, 6, 6, 0]}>
                       {BRANCH_POPULARITY.map((entry, index) => (
-                        <Cell key={`cell-${index}`} fill={entry.color} opacity={0.85} />
+                        <Cell key={`cell-${index}`} fill={entry.color} opacity={0.8} />
                       ))}
                     </Bar>
                   </BarChart>
@@ -726,12 +808,9 @@ const Dashboard = () => {
             </CardContent>
           </Card>
         </div>
-
-
       </section>
     </div>
   )
 }
 
 export default Dashboard
-

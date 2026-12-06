@@ -84,7 +84,7 @@ export default function BlogPostDetail() {
 
   if (!post) {
     return (
-      <div className="py-20 text-center space-y-4 max-w-md mx-auto">
+      <div className="cobalt-panel cobalt-heading cobalt-editorial py-20 text-center space-y-4 max-w-md mx-auto">
         <BookOpen className="h-12 w-12 text-muted-foreground mx-auto opacity-40" />
         <h1 className="text-xl font-bold text-foreground">Article Not Found</h1>
         <p className="text-sm text-muted-foreground">
@@ -182,7 +182,7 @@ export default function BlogPostDetail() {
       </div>
 
       {/* Article Header */}
-      <header className="space-y-4 max-w-3xl">
+      <header className="cobalt-panel cobalt-heading cobalt-editorial space-y-4 max-w-3xl">
         <div className="flex items-center gap-3">
           <Badge variant="outline" className="border-violet-500/30 text-violet-400 text-xs font-semibold px-2.5 py-0.5">
             {post.category}

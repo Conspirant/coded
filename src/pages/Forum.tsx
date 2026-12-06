@@ -150,7 +150,7 @@ const Forum: React.FC = () => {
   }, [posts]);
 
   return (
-    <div className="min-h-screen bg-[#07090e] text-white pb-20">
+    <div className="min-h-screen bg-[#101827] text-white pb-20">
       <SEO
         title="Student Discussion Forum | KCET Community"
         description="Ask questions about KCET cutoffs, option entry, college comparisons, and document verification with peer students and mentors."
@@ -158,28 +158,12 @@ const Forum: React.FC = () => {
       />
 
       {/* Hero Header Section */}
-      <div className="relative overflow-hidden border-b border-white/10 bg-gradient-to-b from-indigo-950/40 via-slate-900/40 to-[#07090e] py-12 px-4 sm:px-6 lg:px-8">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-48 bg-primary/10 blur-[120px] pointer-events-none rounded-full" />
+      <div className="relative overflow-hidden border-b border-white/10 bg-background py-4 sm:py-6">
 
         <div className="max-w-6xl mx-auto space-y-6 relative z-10">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="cobalt-panel cobalt-heading flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-2">
-              <div className="flex flex-wrap items-center gap-2">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold">
-                  <Sparkles className="h-3.5 w-3.5" />
-                  KCET Peer Community
-                </div>
-
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[11px] font-mono">
-                  <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-                  </span>
-                  Live Realtime Sync
-                </div>
-              </div>
-
-              <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-slate-100 to-slate-400">
+              <h1 className="text-3xl sm:text-3xl font-semibold tracking-tight text-slate-100">
                 Student Discussion Forum
               </h1>
               <p className="text-slate-400 text-sm sm:text-base max-w-2xl">
@@ -191,7 +175,7 @@ const Forum: React.FC = () => {
               <Button
                 onClick={handleAskClick}
                 size="lg"
-                className="bg-gradient-to-r from-primary to-indigo-600 hover:from-primary/90 hover:to-indigo-500 text-white font-bold rounded-2xl shadow-[0_0_30px_-5px_rgba(99,102,241,0.5)] transition-all duration-300 cursor-pointer"
+                className="bg-white hover:bg-blue-50 text-blue-900 font-semibold rounded-md cursor-pointer"
               >
                 <PlusCircle className="h-5 w-5 mr-2" />
                 Ask a Question
@@ -200,7 +184,7 @@ const Forum: React.FC = () => {
           </div>
 
           {/* Stats Bar */}
-          <div className="grid grid-cols-3 gap-2 sm:gap-3 max-w-xl pt-2">
+          <div className="grid grid-cols-3 gap-2 sm:gap-3 max-w-xl">
             <div className="p-2.5 sm:p-3 rounded-xl bg-white/[0.03] border border-white/5 flex items-center gap-2 sm:gap-3">
               <div className="p-1.5 sm:p-2 rounded-lg bg-indigo-500/10 text-indigo-400 shrink-0">
                 <MessageSquare className="h-4 w-4" />
@@ -244,9 +228,9 @@ const Forum: React.FC = () => {
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`whitespace-nowrap px-4 py-2 rounded-xl text-xs font-semibold transition-all duration-200 border cursor-pointer ${
+                className={`whitespace-nowrap px-4 py-2 rounded-md text-xs font-semibold transition-colors duration-150 border cursor-pointer ${
                   isActive
-                    ? "bg-primary text-white border-primary shadow-[0_0_15px_-3px_rgba(99,102,241,0.5)]"
+                    ? "bg-[var(--action-blue)] text-white border-transparent"
                     : "bg-slate-900/60 text-slate-300 border-white/10 hover:border-white/20 hover:bg-slate-900"
                 }`}
               >
@@ -257,7 +241,7 @@ const Forum: React.FC = () => {
         </div>
 
         {/* Search & Sort Header Controls */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-slate-900/40 p-4 rounded-2xl border border-white/10 backdrop-blur-md">
+        <div className="flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-3 bg-card p-3 rounded-lg border border-border">
           {/* Search Box */}
           <div className="relative flex-1">
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
@@ -265,7 +249,7 @@ const Forum: React.FC = () => {
               placeholder="Search topics, colleges (e.g. RVCE), cutoffs, or tags..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-10 bg-white/5 border-white/10 text-white rounded-xl placeholder:text-slate-500 focus:ring-primary text-sm"
+              className="pl-10 bg-white/5 border-white/10 text-white rounded-xl placeholder:text-muted-foreground focus:ring-primary text-sm"
             />
           </div>
 
@@ -275,9 +259,9 @@ const Forum: React.FC = () => {
               variant={sortOption === "trending" ? "default" : "ghost"}
               size="sm"
               onClick={() => setSortOption("trending")}
-              className={`rounded-xl text-xs cursor-pointer ${
+              className={`rounded-md text-xs cursor-pointer ${
                 sortOption === "trending"
-                  ? "bg-primary text-white"
+                  ? "bg-[var(--action-blue)] text-white"
                   : "text-slate-400 hover:text-white"
               }`}
             >
@@ -289,9 +273,9 @@ const Forum: React.FC = () => {
               variant={sortOption === "latest" ? "default" : "ghost"}
               size="sm"
               onClick={() => setSortOption("latest")}
-              className={`rounded-xl text-xs cursor-pointer ${
+              className={`rounded-md text-xs cursor-pointer ${
                 sortOption === "latest"
-                  ? "bg-primary text-white"
+                  ? "bg-[var(--action-blue)] text-white"
                   : "text-slate-400 hover:text-white"
               }`}
             >
@@ -303,9 +287,9 @@ const Forum: React.FC = () => {
               variant={sortOption === "unanswered" ? "default" : "ghost"}
               size="sm"
               onClick={() => setSortOption("unanswered")}
-              className={`rounded-xl text-xs cursor-pointer ${
+              className={`rounded-md text-xs cursor-pointer ${
                 sortOption === "unanswered"
-                  ? "bg-primary text-white"
+                  ? "bg-[var(--action-blue)] text-white"
                   : "text-slate-400 hover:text-white"
               }`}
             >
@@ -317,9 +301,9 @@ const Forum: React.FC = () => {
               variant={sortOption === "solved" ? "default" : "ghost"}
               size="sm"
               onClick={() => setSortOption("solved")}
-              className={`rounded-xl text-xs cursor-pointer ${
+              className={`rounded-md text-xs cursor-pointer ${
                 sortOption === "solved"
-                  ? "bg-primary text-white"
+                  ? "bg-[var(--action-blue)] text-white"
                   : "text-slate-400 hover:text-white"
               }`}
             >
@@ -343,7 +327,7 @@ const Forum: React.FC = () => {
             </div>
             <Button
               onClick={handleAskClick}
-              className="bg-primary hover:bg-primary/90 text-white font-semibold rounded-xl text-xs px-5 cursor-pointer"
+              className="bg-[var(--action-blue)] hover:bg-[var(--action-blue-hover)] text-white font-semibold rounded-xl text-xs px-5 cursor-pointer"
             >
               Ask a Question
             </Button>

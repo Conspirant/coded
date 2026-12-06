@@ -104,12 +104,11 @@ const Reviews = () => {
       {/* ═══ Header ═══ */}
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}
         className="relative overflow-hidden rounded-2xl glass border border-white/5 p-4 sm:p-6 lg:p-8">
-        <div className="absolute top-0 right-0 -mr-12 -mt-12 w-48 h-48 bg-amber-500/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-0 left-0 -ml-12 -mb-12 w-48 h-48 bg-indigo-500/8 rounded-full blur-3xl" />
+
 
         <div className="relative z-10 space-y-4">
           {/* Title + Stats + Write Website Review */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="cobalt-panel cobalt-heading flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2.5 mb-1.5">
                 <div className="w-9 h-9 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center">

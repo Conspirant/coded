@@ -97,12 +97,9 @@ export default function FeatureRequest() {
             />
 
             {/* Header Section */}
-            <div className="text-center space-y-4 pt-6 pb-4">
-                <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500/20 to-purple-600/20 text-indigo-400 shadow-xl shadow-indigo-500/10 ring-1 ring-white/10 mb-4">
-                    <Lightbulb className="h-8 w-8" />
-                </div>
-                <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 text-transparent bg-clip-text">
-                    Shape the Future
+            <div className="cobalt-panel cobalt-heading text-center space-y-4 pt-6 pb-4">
+                <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
+                    Feature requests
                 </h1>
                 <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
                     What should we build next? Suggest features, flag bugs, or upvote ideas from other KCET aspirants. 
@@ -113,14 +110,13 @@ export default function FeatureRequest() {
                 
                 {/* Left Col: Submission Form */}
                 <div className="lg:col-span-1 lg:sticky lg:top-24">
-                    <Card className="glass-strong border-white/10 shadow-2xl overflow-hidden relative">
-                        <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-500/10 rounded-full blur-3xl -mr-10 -mt-10 pointer-events-none"></div>
+                    <Card className="bg-card border-border overflow-hidden relative">
+
                         <CardHeader className="pb-4">
                             <CardTitle className="flex items-center gap-2">
-                                <Sparkles className="h-4 w-4 text-amber-400" />
                                 Submit an Idea
                             </CardTitle>
-                            <CardDescription>Tell us what would you like to see.</CardDescription>
+                            <CardDescription>Describe what you were trying to do and what would help.</CardDescription>
                         </CardHeader>
                         <CardContent>
                             <form onSubmit={handleSubmit} className="space-y-4">
@@ -164,7 +160,7 @@ export default function FeatureRequest() {
                                     />
                                 </div>
                                 
-                                <Button type="submit" className="w-full bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 h-10 mt-2" disabled={isSubmitting}>
+                                <Button type="submit" className="w-full bg-[var(--action-blue)] text-white hover:bg-[var(--action-blue-hover)] h-10 mt-2" disabled={isSubmitting}>
                                     {isSubmitting ? (
                                         <><Loader2 className="h-4 w-4 mr-2 animate-spin" /> Submitting...</>
                                     ) : (

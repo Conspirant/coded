@@ -319,22 +319,16 @@ const CollegeInfoHub = () => {
       />
 
       {/* ═══ Hero Header ═══ */}
-      <div className="relative overflow-hidden border-b border-white/5">
+      <div className="cobalt-panel cobalt-heading relative overflow-hidden border-b border-white/5">
         <div className="absolute inset-0 bg-gradient-to-b from-indigo-500/5 via-transparent to-transparent" />
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/5 rounded-full blur-3xl -mr-48 -mt-48" />
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl -ml-48 -mb-48" />
 
-        <div className="relative max-w-7xl mx-auto px-4 py-8 sm:py-12">
+
+        <div className="relative max-w-7xl mx-auto px-0 py-2 sm:py-4">
           <div className="text-center space-y-4">
-            <div className="flex items-center justify-center gap-2">
-              <Badge variant="outline" className="px-3 py-1 rounded-full border-indigo-500/30 text-indigo-400 bg-indigo-500/10 text-xs uppercase tracking-widest font-semibold">
-                <Sparkles className="h-3 w-3 mr-1" />
-                2025-26 Data
-              </Badge>
-            </div>
 
-            <h1 className="text-3xl sm:text-5xl font-black tracking-tight bg-gradient-to-r from-white via-white to-indigo-200 bg-clip-text text-transparent">
-              College Info Hub
+
+            <h1 className="text-3xl sm:text-3xl font-semibold tracking-tight text-foreground">
+              College directory
             </h1>
             <p className="text-muted-foreground text-sm sm:text-base max-w-2xl mx-auto">
               Every KCET engineering college in Karnataka — placements, fees, ROI scores, NAAC grades, reviews & more.

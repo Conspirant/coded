@@ -461,12 +461,12 @@ const InfoCentre = () => {
     <div className="min-h-screen bg-background">
       <div className="container mx-auto px-4 py-6 space-y-8 max-w-6xl">
         {/* Header */}
-        <div className="text-center space-y-4">
+        <div className="cobalt-panel cobalt-heading text-center space-y-4">
           <div className="flex items-center justify-center gap-3">
             <div className="p-3 bg-primary/10 rounded-full">
               <BookOpen className="h-8 w-8 text-primary" />
             </div>
-            <h1 className="text-4xl font-bold tracking-tight bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">
+            <h1 className="text-3xl font-bold tracking-tight text-foreground">
               Info Centre
             </h1>
           </div>
@@ -800,7 +800,7 @@ const InfoCentre = () => {
           </CardHeader>
           <CardContent>
             <div className="grid md:grid-cols-2 gap-4">
-              <Button variant="outline" className="h-auto p-4 justify-start">
+              <Button variant="outline" className="h-auto whitespace-normal p-4 justify-start">
                 <div className="flex items-center gap-3">
                   <ExternalLink className="h-5 w-5" />
                   <div className="text-left">
@@ -809,7 +809,7 @@ const InfoCentre = () => {
                   </div>
                 </div>
               </Button>
-              <Button variant="outline" className="h-auto p-4 justify-start">
+              <Button variant="outline" className="h-auto whitespace-normal p-4 justify-start">
                 <div className="flex items-center gap-3">
                   <FileText className="h-5 w-5" />
                   <div className="text-left">

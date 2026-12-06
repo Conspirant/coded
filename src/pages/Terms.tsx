@@ -14,8 +14,8 @@ const Terms = () => {
         url="https://kcetcoded.dev/terms"
       />
             {/* Header */}
-            <div className="text-center space-y-4">
-                <h1 className="text-4xl font-bold tracking-tight">Terms of Service</h1>
+            <div className="cobalt-panel cobalt-heading cobalt-editorial text-center space-y-4">
+                <h1 className="text-3xl font-bold tracking-tight">Terms of Service</h1>
                 <p className="text-muted-foreground">
                     Last Updated: {lastUpdated}
                 </p>

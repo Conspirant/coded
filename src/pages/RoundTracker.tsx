@@ -162,16 +162,9 @@ export default function RoundTracker() {
       />
 
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/5 pb-4">
+      <div className="cobalt-panel cobalt-heading flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/5 pb-4">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="flex h-2 w-2 relative">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-indigo-500" />
-            </span>
-            <span className="text-xs font-semibold tracking-wider text-indigo-400 uppercase">Live Counseling Timeline</span>
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">KCET 2026 Round Tracker</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">KCET 2026 Round Tracker</h1>
           <p className="text-xs text-muted-foreground mt-0.5">
             Official KEA counseling progression, active Round 2 deadlines, and reporting checklist.
           </p>
@@ -236,7 +229,7 @@ export default function RoundTracker() {
       <div className="space-y-4">
         <div className="flex items-center justify-between gap-3">
           <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-300">Counseling Stages Timeline</h2>
-          <div className="flex items-center gap-1 bg-white/[0.02] p-1 rounded-lg border border-white/5">
+          <div className="flex flex-wrap items-center gap-1 bg-white/[0.02] p-1 rounded-lg border border-white/5">
             {[
               { id: 'all', label: 'All' },
               { id: 'active', label: 'Active' },

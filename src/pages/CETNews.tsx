@@ -94,16 +94,9 @@ export default function CETNews() {
       />
 
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/5 pb-4">
+      <div className="cobalt-panel cobalt-heading flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/5 pb-4">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="flex h-2 w-2 relative">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-            </span>
-            <span className="text-xs font-semibold tracking-wider text-emerald-400 uppercase">Live Counseling Feed</span>
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">CET News & KEA Notices</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">CET News & KEA Notices</h1>
           <p className="text-xs text-muted-foreground mt-0.5">
             Verified official press releases, choice entry deadlines, and admission circulars.
           </p>

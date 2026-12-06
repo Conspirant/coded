@@ -41,7 +41,7 @@ export const MetroMapper = () => {
             />
 
             {/* Header Area */}
-            <div className="p-6 rounded-lg border border-border bg-card shadow-xs space-y-3">
+            <div className="cobalt-panel cobalt-heading p-6 rounded-lg border border-border bg-card shadow-xs space-y-3">
                 <div className="flex items-center justify-between">
                     <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded border border-primary/20 bg-primary/10 text-primary text-[10px] font-mono font-semibold uppercase">
                         <Sparkles className="h-3 w-3" />

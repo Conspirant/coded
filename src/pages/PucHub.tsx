@@ -66,7 +66,7 @@ const tools = [
 export default function PucHub() {
   return (
     <div className="space-y-4 sm:space-y-6 max-w-5xl mx-auto px-2 sm:px-4 md:px-0">
-      <div className="max-w-2xl space-y-1.5 sm:space-y-2">
+      <div className="cobalt-panel cobalt-heading space-y-1.5 sm:space-y-2">
         <Badge variant="outline" className="text-primary border-primary/30 text-[11px] px-2 py-0.5">KSEAB · 2nd PUC</Badge>
         <h1 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight">Your 2nd PUC Study Space</h1>
         <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">

@@ -1222,7 +1222,7 @@ const MockSimulator = () => {
   if (loading) {
     return (
       <div className="space-y-6">
-        <div className="space-y-2">
+        <div className="cobalt-panel cobalt-heading space-y-2">
           <h1 className="text-3xl font-bold tracking-tight">Mock Simulator</h1>
           <p className="text-muted-foreground">Loading cutoff data...</p>
         </div>
@@ -1247,7 +1247,7 @@ const MockSimulator = () => {
         keywords="KCET mock allotment, KCET seat simulator, KCET 2026 seat allotment, KCET counseling simulator, mock counseling KCET, KCET preference list"
       />
       <div className="space-y-4">
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+        <div className="cobalt-panel cobalt-heading flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
           <div className="space-y-1">
             <h1 className="text-3xl font-bold tracking-tight flex items-center gap-2">
               <Target className="h-8 w-8 text-primary" />
@@ -1855,7 +1855,7 @@ const MockSimulator = () => {
               <Button variant="ghost" onClick={() => setIsFillerOpen(false)}>
                 Cancel
               </Button>
-              <Button onClick={generateChoices} disabled={selectedBranches.length === 0 || isGeneratingChoices} className="bg-primary hover:bg-primary/95 text-primary-foreground font-semibold">
+              <Button onClick={generateChoices} disabled={selectedBranches.length === 0 || isGeneratingChoices} className="bg-[var(--action-blue)] hover:bg-primary/95 text-white font-semibold">
                 {isGeneratingChoices ? "Generating..." : "Generate Choices"}
               </Button>
             </div>
@@ -2200,7 +2200,7 @@ const MockSimulator = () => {
               <Button
                 onClick={importUploadedChoices}
                 disabled={uploadedOptions.length === 0 || isParsing}
-                className="bg-primary hover:bg-primary/95 text-primary-foreground font-semibold"
+                className="bg-[var(--action-blue)] hover:bg-primary/95 text-white font-semibold"
               >
                 Import Choices
               </Button>

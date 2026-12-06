@@ -1,0 +1,43 @@
+.atlas-width {width:min(1160px,calc(100% - clamp(36px,9vw,144px)));margin-inline:auto}
+.atlas-nav,.atlas-nav nav,.atlas-actions,.directory-head,.directory-head label,.archive-panel>a,.directory-group a {display:flex;align-items:center}
+.atlas-nav,.directory-head,.archive-panel>a,.directory-group a {justify-content:space-between}
+.atlas-nav {min-height:76px;border-bottom:1px solid hsl(var(--border))}
+.atlas-nav nav,.atlas-actions {gap:clamp(14px,3vw,32px);font-size:.875rem;font-weight:600}
+.admissions-home .atlas-button {background:var(--action-blue);color:white;padding:.85em 1.2em;border-radius:5px}
+.atlas-button,.atlas-actions>a {display:inline-flex;align-items:center;gap:.65rem}
+.atlas-cover {display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:8%;padding:clamp(32px,4vw,64px) 0}
+.atlas-label,.directory-group h3 {font:600 .7rem/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.115em}
+.atlas-cover h1 {font-size:clamp(2.4rem,4.3vw,4rem);font-weight:650;line-height:1.04;letter-spacing:-.052em;max-width:14ch;margin:.85rem 0 1.6rem}
+.rank-entry {max-width:27rem}
+.rank-entry label {display:block;font-size:.85rem;font-weight:600;margin-bottom:.5rem}
+.rank-entry>div {display:flex;padding:4px;border:1px solid hsl(var(--input));border-radius:8px;background:hsl(var(--card))}
+.rank-entry>div:focus-within {border-color:hsl(var(--ring))}
+.rank-entry input {min-width:0;width:100%;background:transparent;padding:.5rem;font-variant-numeric:tabular-nums}
+.rank-entry button {flex:none;font-size:.875rem;font-weight:600}
+.rank-alternative {margin-top:.85rem;font-size:.85rem;color:hsl(var(--muted-foreground))}
+.rank-alternative a {display:inline-flex;align-items:center;gap:2px;color:hsl(var(--primary));font-weight:600}
+.archive-panel {color:#eef4ff;padding:clamp(22px,3vw,36px);border:1px solid #2b405f;border-radius:10px}
+.archive-panel h2 {color:inherit;font-size:clamp(2.2rem,3.6vw,3.6rem);font-weight:600;line-height:1;letter-spacing:-.055em;margin:.85rem 0 .4rem}
+.archive-panel>p:not(.atlas-label) {color:#dfebff;font-size:.85rem}
+.archive-bars {display:grid;gap:10px;margin:1.6rem 0}
+.archive-bars>div {display:grid;grid-template-columns:4ch 1fr 7ch;align-items:center;gap:12px;font:500 .76rem ui-monospace,monospace}
+.archive-bars i {height:10px;background:#7094d2;transform-origin:left;animation:archive-grow .55s ease-out both}
+.archive-bars>div:last-child i {background:#94beff}
+.archive-bars strong {text-align:right;font-weight:500}
+.archive-panel>a {border-top:1px solid #ffffff40;padding-top:1rem;font-weight:600;font-size:.85rem}
+.atlas-directory {border-top:1px solid hsl(var(--border));padding:1.5rem 0 3rem}
+.directory-head {gap:1rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.directory-head h2 {font-size:clamp(1.4rem,2.2vw,2rem);font-weight:650;letter-spacing:-.045em}
+.directory-head label {gap:.65rem;border:1px solid hsl(var(--input));background:hsl(var(--card));padding:.7rem .9rem;border-radius:5px}
+.directory-head input {background:transparent;width:12rem;font-size:.875rem}
+.directory-group {display:grid;grid-template-columns:23% 1fr;border-top:1px solid hsl(var(--border));padding:1rem 0}
+.directory-group h3 {padding:.7rem 0;color:hsl(var(--muted-foreground))}
+.directory-group>div {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2rem}
+.directory-group a {font-size:.925rem;font-weight:550;gap:10px;min-height:44px}
+.directory-group svg {color:hsl(var(--muted-foreground));flex:none}
+.admissions-home a svg {transition:transform .18s ease}
+.admissions-home a:hover svg.lucide-arrow-up-right {transform:translate(2px,-2px)}
+.directory-group a:hover,.atlas-actions>a:not(.atlas-button):hover {color:hsl(var(--primary))}
+@keyframes archive-grow {from {transform:scaleX(0)} to {transform:scaleX(1)}}
+@media(max-width:700px){.atlas-cover {grid-template-columns:1fr;gap:2rem}.directory-group{grid-template-columns:1fr}.directory-group>div{column-gap:1rem}.atlas-nav nav{gap:.75rem}}
+@media(max-width:480px){.directory-group>div{grid-template-columns:1fr}.atlas-nav .atlas-button{padding:.65rem}.directory-head label,.directory-head input{width:100%}}

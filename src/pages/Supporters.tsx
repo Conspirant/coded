@@ -108,7 +108,7 @@ const Supporters = () => {
         </div>
 
         {/* Header Section */}
-        <div className="space-y-3.5 mb-12">
+        <div className="cobalt-panel cobalt-heading space-y-3.5 mb-12">
           <div className="flex items-center gap-2">
             <div className="h-5 w-5 rounded-md bg-pink-500/10 border border-pink-500/20 flex items-center justify-center">
               <Heart className="h-3 w-3 text-pink-400 fill-pink-400" />
@@ -116,11 +116,11 @@ const Supporters = () => {
             <span className="text-[10px] tracking-wider uppercase font-semibold text-slate-500">Support Wall</span>
           </div>
           
-          <h1 className="text-2xl font-bold tracking-tight text-white font-sans">
+          <h1 className="text-2xl font-bold tracking-tight text-foreground font-sans">
             Our Supporters
           </h1>
           
-          <p className="text-xs text-slate-400 max-w-lg leading-relaxed">
+          <p className="text-sm text-muted-foreground max-w-lg leading-relaxed">
             Thank you to the students and parents who contribute to keep this platform free, fast, and accessible to everyone.
           </p>
 

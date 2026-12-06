@@ -38,12 +38,12 @@ export default function DinoGame() {
       {/* Aurora Ambient Background */}
       <div className="absolute inset-0 -z-10 pointer-events-none">
         <div className="absolute inset-0 animate-aurora opacity-40" />
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-indigo-500/10 rounded-full blur-3xl" />
+
       </div>
 
       <div className="container max-w-5xl mx-auto px-4 py-8 flex-1 flex flex-col">
         {/* Header Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <div className="cobalt-panel cobalt-heading flex flex-wrap items-center justify-between gap-4 mb-6">
           <div className="flex items-center gap-3">
             <Link to="/">
               <Button variant="outline" size="sm" className="rounded-xl border-white/10 bg-white/5 hover:bg-white/10">
@@ -55,7 +55,7 @@ export default function DinoGame() {
               <span className="p-1.5 rounded-lg bg-indigo-500/20 text-indigo-400 border border-indigo-500/30">
                 <Gamepad2 className="h-4 w-4" />
               </span>
-              <h1 className="text-xl sm:text-2xl font-black gradient-text">Chrome Dino Runner</h1>
+              <h1 className="text-xl sm:text-2xl font-semibold gradient-text">Chrome Dino Runner</h1>
             </div>
           </div>
 

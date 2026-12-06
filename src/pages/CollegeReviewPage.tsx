@@ -233,9 +233,8 @@ const CollegeReviewPage = () => {
 
             {/* ═══ College Header ═══ */}
             <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}
-                className="relative overflow-hidden rounded-2xl glass border border-white/5 p-4 sm:p-6">
-                <div className="absolute top-0 right-0 -mr-12 -mt-12 w-48 h-48 bg-amber-500/10 rounded-full blur-3xl" />
-                <div className="absolute bottom-0 left-0 -ml-12 -mb-12 w-48 h-48 bg-indigo-500/8 rounded-full blur-3xl" />
+                className="cobalt-panel cobalt-heading relative overflow-hidden rounded-2xl glass border border-white/5 p-4 sm:p-6">
+
 
                 <div className="relative z-10">
                     <h1 className="text-base sm:text-xl lg:text-2xl font-bold tracking-tight mb-2 leading-snug">{college.name}</h1>

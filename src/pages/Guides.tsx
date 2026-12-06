@@ -124,7 +124,7 @@ export default function Guides() {
       />
 
       {/* Header Banner */}
-      <div className="relative overflow-hidden rounded-2xl border border-primary/20 bg-gradient-to-br from-primary/10 via-secondary/40 to-background p-4 sm:p-8 shadow-sm">
+      <div className="cobalt-panel cobalt-heading relative overflow-hidden rounded-2xl border border-primary/20 bg-gradient-to-br from-primary/10 via-secondary/40 to-background p-4 sm:p-8 shadow-sm">
         <div className="relative z-10 max-w-3xl space-y-2 sm:space-y-3">
           <div className="flex flex-wrap items-center gap-2">
             <Link to="/puc">
@@ -138,7 +138,7 @@ export default function Guides() {
             </div>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-foreground">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-foreground">
             2nd PUC Study Guides & Reference Materials
           </h1>
 

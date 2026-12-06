@@ -42,12 +42,12 @@ const About = () => {
             />
 
             {/* Header */}
-            <div className="text-center space-y-4">
-                <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-amber-400 to-orange-600 rounded-2xl shadow-lg shadow-orange-500/25 mx-auto">
+            <div className="cobalt-panel cobalt-heading text-center space-y-4">
+                <div className="inline-flex items-center justify-center w-16 h-16 bg-blue-700 rounded-2xl shadow-lg shadow-orange-500/25 mx-auto">
                     <GraduationCap className="h-8 w-8 text-white" />
                 </div>
-                <h1 className="text-4xl sm:text-5xl font-bold tracking-tight">
-                    About <span className="bg-gradient-to-r from-indigo-400 to-purple-500 bg-clip-text text-transparent">KCET Coded</span>
+                <h1 className="text-3xl sm:text-3xl font-bold tracking-tight">
+                    About <span className="text-primary">KCET Coded</span>
                 </h1>
                 <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
                     Built by a KCET aspirant, for KCET aspirants.
@@ -131,7 +131,7 @@ const About = () => {
                     <Card className="group hover:border-blue-500/20 transition-colors">
                         <CardContent className="p-6 space-y-3">
                             <div className="flex items-start gap-4">
-                                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center shadow-lg shrink-0">
+                                <div className="w-12 h-12 rounded-xl bg-blue-700 flex items-center justify-center shadow-lg shrink-0">
                                     <Search className="h-6 w-6 text-white" />
                                 </div>
                                 <div className="space-y-2 flex-1">
@@ -157,7 +157,7 @@ const About = () => {
                     <Card className="group hover:border-emerald-500/20 transition-colors">
                         <CardContent className="p-6 space-y-3">
                             <div className="flex items-start gap-4">
-                                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-400 flex items-center justify-center shadow-lg shrink-0">
+                                <div className="w-12 h-12 rounded-xl bg-blue-700 flex items-center justify-center shadow-lg shrink-0">
                                     <BarChart3 className="h-6 w-6 text-white" />
                                 </div>
                                 <div className="space-y-2 flex-1">
@@ -180,7 +180,7 @@ const About = () => {
                     <Card className="group hover:border-purple-500/20 transition-colors">
                         <CardContent className="p-6 space-y-3">
                             <div className="flex items-start gap-4">
-                                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-pink-400 flex items-center justify-center shadow-lg shrink-0">
+                                <div className="w-12 h-12 rounded-xl bg-blue-700 flex items-center justify-center shadow-lg shrink-0">
                                     <Calculator className="h-6 w-6 text-white" />
                                 </div>
                                 <div className="space-y-2 flex-1">
@@ -203,7 +203,7 @@ const About = () => {
                     <Card className="group hover:border-orange-500/20 transition-colors">
                         <CardContent className="p-6 space-y-3">
                             <div className="flex items-start gap-4">
-                                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500 to-amber-400 flex items-center justify-center shadow-lg shrink-0">
+                                <div className="w-12 h-12 rounded-xl bg-blue-700 flex items-center justify-center shadow-lg shrink-0">
                                     <Target className="h-6 w-6 text-white" />
                                 </div>
                                 <div className="space-y-2 flex-1">
@@ -235,7 +235,7 @@ const About = () => {
                     <Card className="group hover:border-orange-500/20 transition-colors">
                         <CardContent className="p-6 space-y-3">
                             <div className="flex items-start gap-4">
-                                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center shadow-lg shrink-0">
+                                <div className="w-12 h-12 rounded-xl bg-blue-700 flex items-center justify-center shadow-lg shrink-0">
                                     <Flame className="h-6 w-6 text-white" />
                                 </div>
                                 <div className="space-y-2 flex-1">
@@ -258,7 +258,7 @@ const About = () => {
                     <Card className="group hover:border-pink-500/20 transition-colors">
                         <CardContent className="p-6 space-y-3">
                             <div className="flex items-start gap-4">
-                                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-500 to-rose-500 flex items-center justify-center shadow-lg shrink-0">
+                                <div className="w-12 h-12 rounded-xl bg-blue-700 flex items-center justify-center shadow-lg shrink-0">
                                     <Sword className="h-6 w-6 text-white" />
                                 </div>
                                 <div className="space-y-2 flex-1">
@@ -291,7 +291,7 @@ const About = () => {
                         <Card className="group hover:border-emerald-500/20 transition-colors">
                             <CardContent className="p-5 space-y-3">
                                 <div className="flex items-center gap-3">
-                                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center shadow-lg shrink-0">
+                                    <div className="w-10 h-10 rounded-xl bg-blue-700 flex items-center justify-center shadow-lg shrink-0">
                                         <Bot className="h-5 w-5 text-white" />
                                     </div>
                                     <div>
@@ -313,7 +313,7 @@ const About = () => {
                         <Card className="group hover:border-blue-500/20 transition-colors">
                             <CardContent className="p-5 space-y-3">
                                 <div className="flex items-center gap-3">
-                                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-500 flex items-center justify-center shadow-lg shrink-0">
+                                    <div className="w-10 h-10 rounded-xl bg-blue-700 flex items-center justify-center shadow-lg shrink-0">
                                         <Calendar className="h-5 w-5 text-white" />
                                     </div>
                                     <h3 className="font-bold">Round Tracker</h3>
@@ -328,7 +328,7 @@ const About = () => {
                         <Card className="group hover:border-green-500/20 transition-colors">
                             <CardContent className="p-5 space-y-3">
                                 <div className="flex items-center gap-3">
-                                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center shadow-lg shrink-0">
+                                    <div className="w-10 h-10 rounded-xl bg-blue-700 flex items-center justify-center shadow-lg shrink-0">
                                         <FileText className="h-5 w-5 text-white" />
                                     </div>
                                     <h3 className="font-bold">Documents Guide</h3>
@@ -343,7 +343,7 @@ const About = () => {
                         <Card className="group hover:border-amber-500/20 transition-colors">
                             <CardContent className="p-5 space-y-3">
                                 <div className="flex items-center gap-3">
-                                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-yellow-500 flex items-center justify-center shadow-lg shrink-0">
+                                    <div className="w-10 h-10 rounded-xl bg-blue-700 flex items-center justify-center shadow-lg shrink-0">
                                         <Star className="h-5 w-5 text-white" />
                                     </div>
                                     <h3 className="font-bold">College Reviews</h3>
@@ -358,7 +358,7 @@ const About = () => {
                         <Card className="group hover:border-indigo-500/20 transition-colors">
                             <CardContent className="p-5 space-y-3">
                                 <div className="flex items-center gap-3">
-                                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-500 flex items-center justify-center shadow-lg shrink-0">
+                                    <div className="w-10 h-10 rounded-xl bg-blue-700 flex items-center justify-center shadow-lg shrink-0">
                                         <Info className="h-5 w-5 text-white" />
                                     </div>
                                     <h3 className="font-bold">Info Centre</h3>
@@ -373,7 +373,7 @@ const About = () => {
                         <Card className="group hover:border-cyan-500/20 transition-colors">
                             <CardContent className="p-5 space-y-3">
                                 <div className="flex items-center gap-3">
-                                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-500 flex items-center justify-center shadow-lg shrink-0">
+                                    <div className="w-10 h-10 rounded-xl bg-blue-700 flex items-center justify-center shadow-lg shrink-0">
                                         <Newspaper className="h-5 w-5 text-white" />
                                     </div>
                                     <h3 className="font-bold">CET News</h3>

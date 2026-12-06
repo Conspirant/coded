@@ -16,16 +16,10 @@ import {
   scoreL2Quiz,
 } from "@/lib/counsellor-recruitment-service";
 import {
-  ShieldCheck,
-  GraduationCap,
   CheckCircle2,
   ArrowRight,
   ArrowLeft,
-  Sparkles,
-  Users,
-  Award,
   Loader2,
-  ClipboardCheck,
   Upload,
   FileCheck2,
   X,
@@ -314,106 +308,55 @@ export default function CounsellorApply() {
         <title>1-on-1 Counselling Member Recruitment | KCET Coded</title>
       </Helmet>
 
-      {/* Header & Verification Ladder */}
-      <div className="space-y-2.5 sm:space-y-3">
-        <Badge variant="secondary" className="gap-1.5 text-xs">
-          <Sparkles className="h-3.5 w-3.5" />
-          1-on-1 Counselling Recruitment Drive
-        </Badge>
-        <h1 className="text-xl sm:text-3xl font-bold tracking-tight">
-          Join the Verified Student Counsellor Team
-        </h1>
-        <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-          Help incoming KCET students navigate option entry, round upgrades, document verification, and campus life. We use a 3-level verification ladder to keep advice accurate and trustworthy.
+      <header className="cobalt-panel cobalt-heading space-y-2">
+        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight">Apply to be a student counsellor</h1>
+        <p className="max-w-prose text-sm leading-relaxed text-muted-foreground">
+          Help KCET students choose branches, prepare documents and understand life at your college.
         </p>
+      </header>
 
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3 rounded-xl border bg-muted/30">
-          <span className="text-xs text-muted-foreground">
-            Have questions or want to reach out directly before applying?
-          </span>
-          <Button size="sm" variant="outline" className="w-full sm:w-auto min-h-[38px] shrink-0" asChild>
-            <a href={REDDIT_CONTACT_URL} target="_blank" rel="noopener noreferrer">
-              <MessageSquare className="mr-1.5 h-3.5 w-3.5 text-orange-500" />
-              DM u/Elegant_Compote9073 on Reddit
-            </a>
-          </Button>
-        </div>
+      <details className="border-y border-border py-3 text-sm">
+        <summary className="cursor-pointer font-medium">How counsellor verification works</summary>
+        <ol className="mt-3 list-decimal pl-5 space-y-2 text-muted-foreground leading-relaxed">
+          <li><strong className="text-foreground">Verified senior.</strong> Share your college ID or allotment proof to answer campus, hostel and branch questions.</li>
+          <li><strong className="text-foreground">One-to-one counsellor.</strong> Pass the KEA rules check to offer individual sessions.</li>
+          <li><strong className="text-foreground">Lead counsellor.</strong> Qualify through verified sessions and student feedback.</li>
+        </ol>
+      </details>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 pt-1">
-          <div className="p-3 rounded-xl border bg-card/60 space-y-1">
-            <div className="flex items-center gap-2 text-xs font-semibold text-blue-500">
-              <GraduationCap className="h-4 w-4 shrink-0" />
-              Level 1 • Verified Senior
-            </div>
-            <p className="text-xs text-muted-foreground">
-              College ID / allotment verified. Answer campus, hostel & branch Q&A.
-            </p>
-          </div>
-          <div className="p-3 rounded-xl border bg-card/60 space-y-1">
-            <div className="flex items-center gap-2 text-xs font-semibold text-emerald-500">
-              <ShieldCheck className="h-4 w-4 shrink-0" />
-              Level 2 • 1-on-1 Counsellor
-            </div>
-            <p className="text-xs text-muted-foreground">
-              Passes KEA rules scenario check. Cleared for 1-on-1 counselling slots.
-            </p>
-          </div>
-          <div className="p-3 rounded-xl border bg-card/60 space-y-1">
-            <div className="flex items-center gap-2 text-xs font-semibold text-amber-500">
-              <Award className="h-4 w-4 shrink-0" />
-              Level 3 • Lead Counsellor
-            </div>
-            <p className="text-xs text-muted-foreground">
-              Earned via verified 1-on-1 sessions & high student ratings.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* Mobile-friendly Stepper Indicator */}
-      <div className="flex items-center gap-1.5 sm:gap-2 text-xs font-medium overflow-x-auto pb-1">
-        <Badge variant={step === 1 ? "default" : "secondary"} className="shrink-0">
-          1. Profile & Academics
-        </Badge>
-        <span className="text-muted-foreground shrink-0">→</span>
-        <Badge variant={step === 2 ? "default" : "secondary"} className="shrink-0">
-          2. L1 Proof & Slots
-        </Badge>
-        {wantsOneOnOne && (
-          <>
-            <span className="text-muted-foreground shrink-0">→</span>
-            <Badge variant={step === 3 ? "default" : "secondary"} className="shrink-0">
-              3. L2 Check
-            </Badge>
-          </>
-        )}
-      </div>
+      <ol aria-label="Application progress" className="flex gap-3 sm:gap-5">
+        {(wantsOneOnOne ? ["Profile", "Proof and availability", "Rules check"] : ["Profile", "Proof and availability"]).map((name, index) => (
+          <li key={name} aria-current={step === index + 1 ? "step" : undefined}
+              className="flex-1 border-b-2 border-border pb-2 text-xs sm:text-sm text-muted-foreground aria-[current=step]:border-primary aria-[current=step]:text-foreground">
+            {index + 1}. {name}
+          </li>
+        ))}
+      </ol>
 
       <Card>
         {step === 1 && (
           <>
             <CardHeader className="p-4 sm:p-6">
               <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
-                <Users className="h-5 w-5 text-primary shrink-0" />
-                Step 1: Identity & Academic Background
+                Your details
               </CardTitle>
               <CardDescription className="text-xs sm:text-sm">
-                Your phone, email, and handle stay private with admins; your college, branch, and bio appear on your mentor card once verified.
+                Only admins see your contact details. After verification, students can see your college, branch and bio.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4 p-4 sm:p-6 pt-0">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
                 <div className="space-y-1.5">
-                  <Label className="text-xs sm:text-sm">Full Name *</Label>
-                  <Input className="min-h-[42px]" value={fullName} onChange={(e) => setFullName(e.target.value)} placeholder="e.g., Aditya Kumar" />
+                  <Label htmlFor="fullName" className="text-xs sm:text-sm">Full Name *</Label>
+                  <Input id="fullName" className="min-h-[42px]" value={fullName} onChange={(e) => setFullName(e.target.value)} placeholder="e.g., Aditya Kumar" />
                 </div>
                 <div className="space-y-1.5">
-                  <Label className="text-xs sm:text-sm">Email Address *</Label>
-                  <Input className="min-h-[42px]" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@college.edu" />
+                  <Label htmlFor="email" className="text-xs sm:text-sm">Email Address *</Label>
+                  <Input id="email" className="min-h-[42px]" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@college.edu" />
                 </div>
                 <div className="space-y-1.5">
-                  <Label className="text-xs sm:text-sm">Phone Number *</Label>
-                  <Input
+                  <Label htmlFor="phoneNumber" className="text-xs sm:text-sm">Phone Number *</Label>
+                  <Input id="phoneNumber"
                     className="min-h-[42px]"
                     type="tel"
                     inputMode="tel"
@@ -423,16 +366,16 @@ export default function CounsellorApply() {
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <Label className="text-xs sm:text-sm">WhatsApp / Telegram / Discord *</Label>
-                  <Input className="min-h-[42px]" value={contactHandle} onChange={(e) => setContactHandle(e.target.value)} placeholder="e.g., @handle or same as phone" />
+                  <Label htmlFor="contactHandle" className="text-xs sm:text-sm">WhatsApp / Telegram / Discord *</Label>
+                  <Input id="contactHandle" className="min-h-[42px]" value={contactHandle} onChange={(e) => setContactHandle(e.target.value)} placeholder="e.g., @handle or same as phone" />
                 </div>
                 <div className="space-y-1.5">
-                  <Label className="text-xs sm:text-sm">College Name *</Label>
-                  <Input className="min-h-[42px]" value={collegeName} onChange={(e) => setCollegeName(e.target.value)} placeholder="e.g., RV College of Engineering" />
+                  <Label htmlFor="collegeName" className="text-xs sm:text-sm">College Name *</Label>
+                  <Input id="collegeName" className="min-h-[42px]" value={collegeName} onChange={(e) => setCollegeName(e.target.value)} placeholder="e.g., RV College of Engineering" />
                 </div>
                 <div className="space-y-1.5">
-                  <Label className="text-xs sm:text-sm">Branch / Course *</Label>
-                  <Input className="min-h-[42px]" value={branch} onChange={(e) => setBranch(e.target.value)} placeholder="e.g., Computer Science (CSE)" />
+                  <Label htmlFor="branch" className="text-xs sm:text-sm">Branch / Course *</Label>
+                  <Input id="branch" className="min-h-[42px]" value={branch} onChange={(e) => setBranch(e.target.value)} placeholder="e.g., Computer Science (CSE)" />
                 </div>
                 <div className="space-y-1.5">
                   <Label className="text-xs sm:text-sm">Current Status *</Label>
@@ -460,18 +403,18 @@ export default function CounsellorApply() {
                   </Select>
                 </div>
                 <div className="space-y-1.5">
-                  <Label className="text-xs sm:text-sm">Rank (Optional)</Label>
-                  <Input className="min-h-[42px]" type="number" inputMode="numeric" value={entranceRank} onChange={(e) => setEntranceRank(e.target.value)} placeholder="e.g., 2450" />
+                  <Label htmlFor="entranceRank" className="text-xs sm:text-sm">Rank (Optional)</Label>
+                  <Input id="entranceRank" className="min-h-[42px]" type="number" inputMode="numeric" value={entranceRank} onChange={(e) => setEntranceRank(e.target.value)} placeholder="e.g., 2450" />
                 </div>
                 <div className="space-y-1.5">
-                  <Label className="text-xs sm:text-sm">Admission Year</Label>
-                  <Input className="min-h-[42px]" type="number" inputMode="numeric" value={admissionYear} onChange={(e) => setAdmissionYear(e.target.value)} placeholder="2024" />
+                  <Label htmlFor="admissionYear" className="text-xs sm:text-sm">Admission Year</Label>
+                  <Input id="admissionYear" className="min-h-[42px]" type="number" inputMode="numeric" value={admissionYear} onChange={(e) => setAdmissionYear(e.target.value)} placeholder="2024" />
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <Label className="text-xs sm:text-sm">Short Bio / Headline</Label>
-                <Input
+                <Label htmlFor="bio" className="text-xs sm:text-sm">Short Bio / Headline</Label>
+                  <Input id="bio"
                   className="min-h-[42px]"
                   value={bio}
                   onChange={(e) => setBio(e.target.value)}
@@ -530,8 +473,7 @@ export default function CounsellorApply() {
           <>
             <CardHeader className="p-4 sm:p-6">
               <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
-                <ShieldCheck className="h-5 w-5 text-blue-500 shrink-0" />
-                Step 2: Level 1 Proof & Session Setup
+                Verification and availability
               </CardTitle>
               <CardDescription className="text-xs sm:text-sm">
                 Upload your College ID or KEA allotment slip (only visible to admins) and set your availability.
@@ -597,16 +539,16 @@ export default function CounsellorApply() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
                 <div className="space-y-1.5">
-                  <Label className="text-xs sm:text-sm">LinkedIn Profile URL (Optional)</Label>
-                  <Input className="min-h-[42px]" value={linkedinUrl} onChange={(e) => setLinkedinUrl(e.target.value)} placeholder="https://linkedin.com/in/..." />
+                  <Label htmlFor="linkedinUrl" className="text-xs sm:text-sm">LinkedIn Profile URL (Optional)</Label>
+                  <Input id="linkedinUrl" className="min-h-[42px]" value={linkedinUrl} onChange={(e) => setLinkedinUrl(e.target.value)} placeholder="https://linkedin.com/in/..." />
                 </div>
                 <div className="space-y-1.5">
-                  <Label className="text-xs sm:text-sm">Highlight Tag (Optional)</Label>
-                  <Input className="min-h-[42px]" value={highlightBadge} onChange={(e) => setHighlightBadge(e.target.value)} placeholder="e.g., Intern @ Microsoft / KEA R3" />
+                  <Label htmlFor="highlightBadge" className="text-xs sm:text-sm">Highlight Tag (Optional)</Label>
+                  <Input id="highlightBadge" className="min-h-[42px]" value={highlightBadge} onChange={(e) => setHighlightBadge(e.target.value)} placeholder="e.g., Intern @ Microsoft / KEA R3" />
                 </div>
                 <div className="space-y-1.5">
-                  <Label className="text-xs sm:text-sm">Weekly Availability *</Label>
-                  <Input
+                  <Label htmlFor="weeklyAvailability" className="text-xs sm:text-sm">Weekly Availability *</Label>
+                  <Input id="weeklyAvailability"
                     className="min-h-[42px]"
                     value={weeklyAvailability}
                     onChange={(e) => setWeeklyAvailability(e.target.value)}
@@ -614,8 +556,8 @@ export default function CounsellorApply() {
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <Label className="text-xs sm:text-sm">Cal.com / Calendly Link (Optional)</Label>
-                  <Input className="min-h-[42px]" value={bookingUrl} onChange={(e) => setBookingUrl(e.target.value)} placeholder="https://cal.com/your-handle" />
+                  <Label htmlFor="bookingUrl" className="text-xs sm:text-sm">Cal.com / Calendly Link (Optional)</Label>
+                  <Input id="bookingUrl" className="min-h-[42px]" value={bookingUrl} onChange={(e) => setBookingUrl(e.target.value)} placeholder="https://cal.com/your-handle" />
                 </div>
               </div>
 
@@ -665,8 +607,8 @@ export default function CounsellorApply() {
               </div>
 
               <div className="space-y-1.5">
-                <Label className="text-xs sm:text-sm">Why do you want to join? / Past mentoring experience</Label>
-                <Textarea
+                <Label htmlFor="motivation" className="text-xs sm:text-sm">Why do you want to join? / Past mentoring experience</Label>
+                  <Textarea id="motivation"
                   rows={3}
                   value={motivation}
                   onChange={(e) => setMotivation(e.target.value)}
@@ -725,8 +667,7 @@ export default function CounsellorApply() {
           <>
             <CardHeader className="p-4 sm:p-6">
               <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
-                <ClipboardCheck className="h-5 w-5 text-emerald-500 shrink-0" />
-                Step 3: Level 2 Counselling Scenario Check
+                Counselling rules check
               </CardTitle>
               <CardDescription className="text-xs sm:text-sm">
                 5 quick scenario questions to verify your understanding of KEA choice rules and responsible guidance.
@@ -774,6 +715,9 @@ export default function CounsellorApply() {
           </>
         )}
       </Card>
+      <p className="text-sm text-muted-foreground">Questions before you apply?{" "}
+        <a href={REDDIT_CONTACT_URL} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">Message the team on Reddit</a>.
+      </p>
     </div>
   );
 }

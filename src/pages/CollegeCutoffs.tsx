@@ -234,13 +234,13 @@ const CollegeMatrix = ({
             {/* College Header */}
             <button
                 onClick={onToggle}
-                className="w-full px-4 py-3.5 flex items-center justify-between hover:bg-white/[0.02] transition-colors"
+                className="w-full px-3 sm:px-4 py-3.5 flex gap-2 items-center justify-between hover:bg-white/[0.02] transition-colors"
             >
                 <div className="flex items-center gap-3">
                     <div className="w-9 h-9 rounded-lg bg-indigo-500/10 flex items-center justify-center flex-shrink-0">
                         <Building2 className="h-4.5 w-4.5 text-indigo-400" />
                     </div>
-                    <div className="text-left">
+                    <div className="min-w-0 text-left break-words">
                         <h3 className="text-white font-semibold text-sm sm:text-base">
                             <span className="font-mono text-indigo-400 mr-2">{collegeCode}</span>
                             {collegeName}
@@ -588,7 +588,7 @@ const CollegeCutoffs = () => {
             {/* Sticky Header */}
             <div className="bg-background/80 backdrop-blur-xl border-b border-white/5 px-4 py-4 lg:sticky lg:top-16 z-20">
                 <div className="max-w-[1600px] mx-auto">
-                    <div className="flex items-center gap-3 mb-4">
+                    <div className="cobalt-panel cobalt-heading cobalt-compact flex items-center gap-3 mb-4">
                         <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/20">
                             <Grid3X3 className="h-5 w-5 text-white" />
                         </div>

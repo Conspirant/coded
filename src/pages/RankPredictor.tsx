@@ -1,3 +1,4 @@
+import "./RankPredictor.css"
 import { SEO } from "@/components/SEO"
 import AdUnit from "@/components/AdUnit"
 import { useState, useEffect, useRef } from "react"
@@ -331,7 +332,7 @@ const RankPredictor = () => {
   }
 
   return (
-    <div className="max-w-6xl mx-auto space-y-6 pb-12">
+    <div className="rank-workspace max-w-6xl mx-auto space-y-6 pb-12">
       <SEO
         title="KCET 2027 Rank Predictor – Marks vs Rank Calculator"
         description="Estimate your KCET 2027 rank from KCET and board marks using a model calibrated with 612 verified 2026 data points. See the assumptions, range, and limitations before using the estimate."
@@ -340,20 +341,13 @@ const RankPredictor = () => {
       />
 
       {/* Header Banner */}
-      <div className="rounded-lg border border-border bg-card p-5 md:p-6 shadow-xs">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2">
-              <span className="inline-block w-2 h-2 rounded-full bg-emerald-500" />
-              <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-muted-foreground">
-                KEA 50:50 NORMALIZATION MODEL
-              </span>
-            </div>
-            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
-              KCET 2027 Rank & Aggregate Predictor
-            </h1>
-            <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl leading-relaxed">
-              Estimate your 2027 rank based on 50% CET marks + 50% 12th/PUC PCM board percentage, calibrated from 612 verified KCET 2026 data points blended with historical baselines.
+      <div className="rank-header">
+        <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-4">
+          <div>
+            <p className="rank-season">KCET 2027</p>
+            <h1>Rank predictor</h1>
+            <p className="text-sm text-muted-foreground max-w-xl leading-relaxed">
+              KCET and board PCM marks carry equal weight. This estimate uses 612 verified 2026 scores and historical rank data.
             </p>
           </div>
           <div className="flex flex-wrap gap-2 shrink-0">
@@ -393,7 +387,7 @@ const RankPredictor = () => {
                     <Label className="text-[11px] font-semibold text-muted-foreground uppercase">PUC PCM (%)</Label>
                     <Input type="number" placeholder="e.g. 92.5" value={feedbackPuc} onChange={e => setFeedbackPuc(e.target.value)} className="font-mono text-xs h-8" />
                   </div>
-                  <Button onClick={handleFeedbackSubmit} className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-xs h-8 mt-2">
+                  <Button onClick={handleFeedbackSubmit} className="w-full bg-[var(--action-blue)] hover:bg-[var(--action-blue-hover)] text-white font-semibold text-xs h-8 mt-2">
                     Submit Calibration Record
                   </Button>
                 </div>
@@ -405,7 +399,7 @@ const RankPredictor = () => {
 
       {/* Tabs Navigation */}
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-        <TabsList className="flex flex-wrap justify-start gap-1 w-full bg-muted/60 rounded-md p-1 border border-border h-auto">
+        <TabsList className="rank-tabs flex flex-wrap justify-start gap-1 w-full h-auto">
           <TabsTrigger value="predictor" className="flex items-center gap-1.5 text-xs font-medium px-3 py-1.5">
             <Calculator className="h-3.5 w-3.5" /> Predictor
           </TabsTrigger>
@@ -433,26 +427,26 @@ const RankPredictor = () => {
                   <div className="flex items-center justify-between">
                     <CardTitle className="text-sm font-bold flex items-center gap-2">
                       <Calculator className="h-4 w-4 text-primary" />
-                      Candidate Score Inputs
+                      Your scores
                     </CardTitle>
                     <Badge variant="secondary" className="font-mono text-[10px]">
-                      50:50 WEIGHTAGE
+                      50% each
                     </Badge>
                   </div>
                 </CardHeader>
                 <CardContent className="space-y-6 pt-5">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     {/* KCET Marks Input */}
-                    <div className="space-y-2.5 p-4 rounded-md border border-border bg-muted/20">
+                    <div className="score-field space-y-2.5">
                       <div className="flex items-center justify-between">
-                        <Label className="text-xs font-semibold text-foreground">KCET Exam Score</Label>
+                        <Label htmlFor="kcet-score" className="text-sm font-semibold text-foreground">KCET marks</Label>
                         <span className="text-xs font-mono font-bold text-primary">
                           {((kcetMarks / 180) * 100).toFixed(1)}%
                         </span>
                       </div>
                       <div className="relative">
                         <Input
-                          type="number"
+                          id="kcet-score" type="number"
                           min="0"
                           max="180"
                           value={kcetMarks}
@@ -465,7 +459,7 @@ const RankPredictor = () => {
                         </span>
                       </div>
                       <input
-                        type="range"
+                        type="range" aria-label="KCET marks" style={{ backgroundSize: `${(kcetMarks / 180) * 100}% 100%` }}
                         min="0"
                         max="180"
                         value={kcetMarks}
@@ -476,9 +470,9 @@ const RankPredictor = () => {
                     </div>
 
                     {/* Board PCM Input */}
-                    <div className="space-y-2.5 p-4 rounded-md border border-border bg-muted/20">
+                    <div className="score-field space-y-2.5">
                       <div className="flex items-center justify-between">
-                        <Label className="text-xs font-semibold text-foreground">12th / PUC PCM Board</Label>
+                        <Label htmlFor="board-score" className="text-sm font-semibold text-foreground">Board PCM</Label>
                         <button
                           type="button"
                           onClick={() => {
@@ -499,7 +493,7 @@ const RankPredictor = () => {
                         <>
                           <div className="relative">
                             <Input
-                              type="number"
+                              id="board-score" type="number"
                               min="0"
                               max="300"
                               value={boardMarksTotal}
@@ -516,7 +510,7 @@ const RankPredictor = () => {
                             </span>
                           </div>
                           <input
-                            type="range"
+                            type="range" aria-label="Board PCM marks" style={{ backgroundSize: `${(boardMarksTotal / 300) * 100}% 100%` }}
                             min="0"
                             max="300"
                             value={boardMarksTotal}
@@ -532,7 +526,7 @@ const RankPredictor = () => {
                         <>
                           <div className="relative">
                             <Input
-                              type="number"
+                              id="board-score" type="number"
                               min="0"
                               max="100"
                               step="0.1"
@@ -546,7 +540,7 @@ const RankPredictor = () => {
                             </span>
                           </div>
                           <input
-                            type="range"
+                            type="range" aria-label="Board PCM percentage" style={{ backgroundSize: `${(pucPercentage / 100) * 100}% 100%` }}
                             min="0"
                             max="100"
                             value={pucPercentage}
@@ -574,7 +568,7 @@ const RankPredictor = () => {
               {/* Action Buttons */}
               {prediction && (
                 <div className="flex flex-wrap gap-2.5">
-                  <Button onClick={findColleges} className="flex-1 min-w-[200px] h-9 text-xs font-semibold bg-primary hover:bg-primary/90 text-primary-foreground shadow-xs">
+                  <Button onClick={findColleges} className="flex-1 min-w-[200px] h-9 text-xs font-semibold bg-[var(--action-blue)] hover:bg-[var(--action-blue-hover)] text-white shadow-xs">
                     <Search className="h-3.5 w-3.5 mr-1.5" /> Find Matching Colleges for Rank {prediction.rank2027.toLocaleString('en-IN')}
                   </Button>
                   <Button onClick={downloadPNG} variant="outline" className="h-9 text-xs border-border">
@@ -592,51 +586,30 @@ const RankPredictor = () => {
 
             {/* Prediction Output Column */}
             <div className="space-y-4">
-              <Card className="border border-border bg-card shadow-xs">
-                <CardHeader className="pb-3 border-b border-border/60">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-muted-foreground">
-                      ESTIMATED OUTPUT
-                    </span>
-                    <Badge variant="secondary" className="font-mono text-[10px] bg-primary/10 text-primary border-primary/20">
-                      2027 PROJECTION
-                    </Badge>
-                  </div>
+              <Card className="overflow-hidden">
+                <CardHeader className="px-5 pt-4 pb-3">
+                  <CardTitle className="text-sm font-semibold">Your rank estimate</CardTitle>
                 </CardHeader>
-                <CardContent className="p-5 space-y-4">
+                <CardContent className="px-5 pb-5 space-y-4">
                   {prediction ? (
                     <>
-                      <div>
-                        <span className="text-xs text-muted-foreground block mb-1">Estimated Rank Band</span>
-                        <div className="text-3xl font-bold font-mono tracking-tight text-foreground">
-                          {prediction.low.toLocaleString('en-IN')} <span className="text-muted-foreground font-normal text-xl">–</span> {prediction.high.toLocaleString('en-IN')}
+                      <div className="rank-ticket cobalt-panel">
+                        <p>Projected median <span>2027</span></p>
+                        <strong>{animatedRank2027.toLocaleString('en-IN')}</strong>
+                        <div className="rank-ticket-rule" aria-hidden="true">
+                          <i style={{ left: `${Math.max(0, Math.min(100, (prediction.rank2027 - prediction.low) * 100 / Math.max(1, prediction.high - prediction.low)))}%` }} />
                         </div>
+                        <div className="rank-limits"><span>{prediction.low.toLocaleString('en-IN')}</span><span>{prediction.high.toLocaleString('en-IN')}</span></div>
+                        <small>Estimated rank range</small>
                       </div>
-
-                      {/* Highlighted Median Estimate Box */}
-                      <div className="p-3.5 rounded-lg bg-primary/10 border-2 border-primary/40 shadow-xs relative overflow-hidden">
-                        <div className="flex items-center justify-between mb-1.5">
-                          <span className="text-xs font-semibold text-primary">
-                            Median Estimate
-                          </span>
-                          <Badge variant="default" className="text-[10px] font-mono px-1.5 py-0 bg-primary text-primary-foreground">
-                            MOST LIKELY
-                          </Badge>
-                        </div>
-                        <div className="flex items-baseline justify-between">
-                          <span className="text-2xl sm:text-3xl font-mono font-extrabold text-foreground tracking-tight">
-                            ~{animatedRank2027.toLocaleString('en-IN')}
-                          </span>
-                          <span className="text-[11px] text-muted-foreground font-mono">
-                            2026 Ref: ~{animatedRank2026.toLocaleString('en-IN')}
-                          </span>
-                        </div>
-                        <div className="mt-2 pt-2 border-t border-primary/20 flex items-center justify-between text-[11px]">
-                          <span className="text-muted-foreground">Expected Percentile</span>
-                          <span className="font-mono font-bold text-emerald-500">{calculatePercentile(prediction.medium)}</span>
-                        </div>
+                      <div className="flex justify-between text-xs">
+                        <span className="text-muted-foreground">2026 reference rank</span>
+                        <strong>{animatedRank2026.toLocaleString('en-IN')}</strong>
                       </div>
-
+                      <div className="flex justify-between text-xs">
+                        <span className="text-muted-foreground">Expected percentile</span>
+                        <strong>{calculatePercentile(prediction.medium)}</strong>
+                      </div>
                       <div className="space-y-1.5 text-xs text-muted-foreground">
                         <div className="flex justify-between py-1 border-b border-border/40">
                           <span>Competition Density</span>

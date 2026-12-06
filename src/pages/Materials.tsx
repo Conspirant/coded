@@ -63,7 +63,7 @@ const Materials = () => {
         url="https://kcetcoded.dev/materials"
         keywords="KCET study materials, KCET previous year papers, KCET PYQ, KCET notes, KCET preparation resources, KCET 2026 syllabus"
       />
-            <div className="flex flex-col gap-2">
+            <div className="cobalt-panel cobalt-heading flex flex-col gap-2">
                 <h1 className="text-3xl font-bold tracking-tight">Materials & Resources</h1>
                 <p className="text-muted-foreground">
                     Everything you need for your KCET preparation in one place.

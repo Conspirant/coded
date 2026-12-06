@@ -248,8 +248,8 @@ export default function MockVerification() {
         keywords="KCET document verification, KEA document verification, study certificate BEO countersign, rural certificate BEO, Kannada medium certificate, KCET reservation check"
       />
 
-      <div className="space-y-2">
-        <h1 className="text-3xl font-extrabold tracking-tight flex items-center gap-2">
+      <div className="cobalt-panel cobalt-heading space-y-2">
+        <h1 className="text-3xl font-semibold tracking-tight flex items-center gap-2">
           <FileCheck className="h-7 w-7 text-indigo-400" />
           Mock Document Verification Assistant
         </h1>
@@ -269,8 +269,7 @@ export default function MockVerification() {
 
       <Card className="glass border-white/5 shadow-xl overflow-hidden relative min-h-[380px] flex flex-col justify-between">
         {/* Decorative ambient glows */}
-        <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-500/5 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-32 h-32 bg-purple-500/5 rounded-full blur-3xl pointer-events-none" />
+
 
         <CardHeader className="border-b border-white/5 pb-4">
           <div className="flex items-center gap-3">

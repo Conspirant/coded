@@ -44,7 +44,7 @@ export const BmtcMapper = () => {
             />
 
             {/* Header Area */}
-            <div className="p-6 rounded-lg border border-border bg-card shadow-xs space-y-3">
+            <div className="cobalt-panel cobalt-heading p-6 rounded-lg border border-border bg-card shadow-xs space-y-3">
                 <div className="flex items-center justify-between">
                     <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded border border-primary/20 bg-primary/10 text-primary text-[10px] font-mono font-semibold uppercase">
                         <Sparkles className="h-3 w-3" />
@@ -135,7 +135,7 @@ export const BmtcMapper = () => {
                                                     {college.name}
                                                 </h3>
                                             </div>
-                                            <Badge variant="secondary" className="text-[11px] font-mono bg-muted text-foreground shrink-0">
+                                            <Badge variant="secondary" className="text-[11px] font-mono bg-muted text-foreground max-w-full whitespace-normal break-words">
                                                 Stop: {college.nearestStop}
                                             </Badge>
                                         </div>

@@ -1209,7 +1209,7 @@ export function PucStudyPlanner() {
 function Page({ title, subtitle, children }: { title: string, subtitle: string, children: React.ReactNode }) {
   return (
     <div className="space-y-4 sm:space-y-6 max-w-6xl mx-auto px-2 sm:px-4 md:px-0">
-      <div>
+      <div className="cobalt-panel cobalt-heading cobalt-compact">
         <Badge variant="outline" className="text-primary border-primary/30 mb-1.5 text-[10px] sm:text-xs px-2 py-0.5">KSEAB · 2nd PUC</Badge>
         <h1 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight">{title}</h1>
         <p className="text-xs sm:text-sm text-muted-foreground mt-1 max-w-2xl leading-relaxed">{subtitle}</p>

@@ -478,7 +478,7 @@ const RoundPredictor = () => {
 
       <div className="max-w-6xl mx-auto space-y-6">
         {/* Header */}
-        <div className="space-y-2">
+        <div className="cobalt-panel cobalt-heading cobalt-compact space-y-2">
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-lg bg-primary/10 border border-primary/20">
               <Calculator className="h-6 w-6 text-primary" />

@@ -12,7 +12,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Badge } from "@/components/ui/badge"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command"
-import { Search, MapPin, GraduationCap, Star, Users, Check, ChevronsUpDown, FileSpreadsheet, Trash2, FileText, AlertCircle, Info, ChevronDown, ChevronUp, BarChart3, Download, Bookmark, Scale, X, Sparkles, Filter, SlidersHorizontal, Share2, Copy, CheckCircle2 } from "lucide-react"
+import { Search, MapPin, GraduationCap, Star, Users, Check, ChevronsUpDown, FileSpreadsheet, Trash2, FileText, AlertCircle, Info, ChevronDown, ChevronUp, BarChart3, Download, Bookmark, Scale, X, Sparkles, Filter, SlidersHorizontal, Share2, Copy, CheckCircle2, ShieldCheck } from "lucide-react"
 import { useNavigate, useSearchParams } from "react-router-dom"
 import { useToast } from "@/hooks/use-toast"
 import { useIsMobile } from "@/hooks/use-mobile"
@@ -1676,7 +1676,7 @@ const CollegePredictor = () => {
         keywords="KCET college predictor 2026, colleges by KCET rank, KCET college list, KCET college prediction, engineering colleges for my rank"
         />
         <div className="container mx-auto px-4 py-6 space-y-6 max-w-7xl">
-          <div className="space-y-2">
+          <div className="cobalt-panel cobalt-heading space-y-2">
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">College Predictor</h1>
             <p className="text-sm sm:text-base text-muted-foreground">Find the best colleges based on your KCET rank and preferences</p>
           </div>
@@ -1785,48 +1785,39 @@ const CollegePredictor = () => {
         description="Find KCET engineering colleges and branches that may fit your rank, category, and preferences using historical KEA closing-rank data. Results are estimates, not admission guarantees."
         url="https://kcetcoded.dev/college-predictor"
       />
-      {/* Animated Background */}
-      <div className="fixed inset-0 -z-10 pointer-events-none">
-        <div className="absolute top-0 -left-4 w-96 h-96 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-float" />
-        <div className="absolute bottom-0 -right-4 w-96 h-96 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-float-delayed" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-radial from-blue-500/5 to-transparent rounded-full blur-3xl" />
-      </div>
-
-      <div className="container mx-auto px-3 sm:px-4 py-4 sm:py-6 space-y-6 max-w-7xl">
-        <div className="space-y-4 text-center sm:text-left">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-medium">
-            <Sparkles className="h-3.5 w-3.5" />
-            <span>Official KCET 2024-25 Data</span>
+      <div className="container mx-auto px-3 sm:px-4 py-5 sm:py-8 space-y-6 max-w-7xl text-foreground font-sans animate-scale-in">
+        {/* Minimalist Header */}
+        <div className="cobalt-panel cobalt-heading space-y-2">
+          <div className="flex items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="text-[11px] font-semibold text-muted-foreground tracking-wider uppercase font-mono">
+              Official KCET 2024–25 Verified Dataset
+            </span>
           </div>
-          <h1 className="text-4xl sm:text-5xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500">
+          <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-foreground">
             College Predictor
           </h1>
-          <p className="text-lg text-muted-foreground max-w-2xl">
-            Filter through verified cutoff positions from previous years to find your perfect engineering college.
+          <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl leading-relaxed">
+            Filter through verified cutoff positions from previous years to find eligible engineering colleges matching your rank.
           </p>
         </div>
 
-        {/* Disclaimers & Load Notices */}
-        <div className="grid gap-4 grid-cols-1 md:grid-cols-2 max-w-7xl mb-8">
-          <div className="bg-orange-500/10 border border-orange-500/20 rounded-xl p-4 flex gap-3 text-sm text-orange-600 dark:text-orange-400 backdrop-blur-sm">
-            <AlertCircle className="h-5 w-5 flex-shrink-0 mt-0.5" />
-            <div>
-              <p className="font-semibold mb-0.5">Verification Warning</p>
-              <p className="text-xs opacity-90">Please cross-check all cutoff data with the official KCET PDFs. Our filtering system might miss an entry or two.</p>
-            </div>
+        {/* Minimalist Guidance Strip */}
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-3.5 sm:px-4 rounded-xl border border-border bg-card text-xs text-muted-foreground shadow-2xs">
+          <div className="flex items-center gap-2.5">
+            <ShieldCheck className="h-4 w-4 text-primary shrink-0" />
+            <span>
+              <strong className="text-foreground font-medium">Cutoff Guidance Model</strong> • Final allotments subject to official KEA seat matrix & counseling rounds.
+            </span>
           </div>
-          
-          <div className="bg-indigo-500/10 border border-indigo-500/20 rounded-xl p-4 flex gap-3 text-sm text-indigo-300 dark:text-indigo-400 backdrop-blur-sm">
-            <Info className="h-5 w-5 flex-shrink-0 mt-0.5 text-indigo-400 animate-pulse" />
-            <div>
-              <p className="font-semibold mb-0.5">Database Loading Notice</p>
-              <p className="text-xs opacity-90">Please note that it takes a few moments to fetch and compile the comprehensive 50 MB+ cutoff database. Colleges will display in the matches section below once the database is fully parsed.</p>
-            </div>
+          <div className="flex items-center gap-2 text-[11px] font-mono text-muted-foreground shrink-0">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+            <span>50MB+ Database Synced</span>
           </div>
         </div>
 
         {/* Search Criteria */}
-        <Card className="border-white/10 bg-white/5 backdrop-blur-xl shadow-2xl">
+        <Card className="border border-border bg-card shadow-sm rounded-2xl">
           <CardHeader>
             <div className="flex items-center justify-between">
               <CardTitle className="flex items-center gap-2">
@@ -1861,7 +1852,7 @@ const CollegePredictor = () => {
                       setUserRank(val)
                       predictorStore.setState({ userRank: val })
                     }}
-                    className="bg-black/20 border-white/10 h-11 text-lg font-mono focus:ring-primary/20"
+                    className="bg-background border-border h-10 text-base font-mono rounded-xl focus:border-primary"
                     placeholder="Enter your rank"
                   />
                   <p className="text-xs text-muted-foreground">
@@ -1873,7 +1864,7 @@ const CollegePredictor = () => {
                 <div className="space-y-2">
                   <Label>Category</Label>
                   <Select value={userCategory} onValueChange={setUserCategory}>
-                    <SelectTrigger className="bg-black/20 border-white/10 h-11">
+                    <SelectTrigger className="bg-background border-border h-10 rounded-xl">
                       <SelectValue placeholder="Select category" />
                     </SelectTrigger>
                     <SelectContent>
@@ -1890,7 +1881,7 @@ const CollegePredictor = () => {
                 <div className="space-y-2">
                   <Label>Year</Label>
                   <Select value={selectedYear} onValueChange={setSelectedYear}>
-                    <SelectTrigger className="bg-black/20 border-white/10 h-11">
+                    <SelectTrigger className="bg-background border-border h-10 rounded-xl">
                       <SelectValue placeholder="Select year" />
                     </SelectTrigger>
                     <SelectContent>
@@ -1907,7 +1898,7 @@ const CollegePredictor = () => {
                 <div className="space-y-2">
                   <Label>Round</Label>
                   <Select value={selectedRound} onValueChange={setSelectedRound}>
-                    <SelectTrigger className="bg-black/20 border-white/10 h-11">
+                    <SelectTrigger className="bg-background border-border h-10 rounded-xl">
                       <SelectValue placeholder="Select round" />
                     </SelectTrigger>
                     <SelectContent>
@@ -1929,7 +1920,7 @@ const CollegePredictor = () => {
                         variant="outline"
                         role="combobox"
                         aria-expanded={instituteDropdownOpen}
-                        className="w-full justify-between bg-black/20 border-white/10 h-11"
+                        className="w-full justify-between bg-background border-border h-10 rounded-xl font-normal text-xs"
                       >
                         {selectedInstitute
                           ? (availableInstitutes.find(inst => inst.value === selectedInstitute)?.label ?? "Select institute")
@@ -1982,7 +1973,7 @@ const CollegePredictor = () => {
                     value={locationFilter}
                     onChange={(e) => setLocationFilter(e.target.value)}
                     placeholder="City or district"
-                    className="bg-black/20 border-white/10 h-11"
+                    className="bg-background border-border h-10 rounded-xl"
                   />
                 </div>
 
@@ -2205,7 +2196,7 @@ const CollegePredictor = () => {
 
         {/* Results */}
         {matches.length > 0 && (
-          <Card className="border-white/10 bg-white/5 backdrop-blur-xl shadow-2xl">
+          <Card className="border border-border bg-card shadow-sm rounded-2xl">
             <CardHeader>
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <CardTitle className="flex items-center gap-2">

@@ -44,14 +44,14 @@ export default function BlogList() {
       />
 
       {/* Header Section */}
-      <div className="space-y-6 border-b border-border/60 pb-8">
+      <div className="cobalt-panel cobalt-heading space-y-6 border-b border-border/60 pb-8">
         <div className="flex items-center gap-2 text-xs font-semibold text-violet-400 uppercase tracking-widest">
           <Newspaper className="h-4 w-4" />
           <span>Admissions Journal & Guidance</span>
         </div>
 
         <div className="space-y-3">
-          <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-foreground">
+          <h1 className="text-3xl sm:text-3xl font-bold tracking-tight text-foreground">
             Counseling Guides & Strategy
           </h1>
           <p className="text-muted-foreground text-base sm:text-lg max-w-3xl leading-relaxed">

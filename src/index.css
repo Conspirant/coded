@@ -81,16 +81,16 @@
   }
 
   .dark {
-    --background: 222 47% 6%;
-    --foreground: 210 40% 98%;
+    --background: 221 39% 10%;
+    --foreground: 214 28% 90%;
 
-    --card: 222 47% 8.5%;
-    --card-foreground: 210 40% 98%;
+    --card: 220 34% 13%;
+    --card-foreground: 214 28% 90%;
 
-    --popover: 222 47% 10%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 220 31% 15%;
+    --popover-foreground: 214 28% 90%;
 
-    --primary: 217 91% 60%;
+    --primary: 216 86% 69%;
     --primary-foreground: 222 47% 6%;
     --primary-glow: 217 91% 70%;
 
@@ -98,7 +98,7 @@
     --secondary-foreground: 210 40% 98%;
 
     --muted: 217 33% 13%;
-    --muted-foreground: 215 16% 62%;
+    --muted-foreground: 215 19% 71%;
 
     --accent: 217 33% 15%;
     --accent-foreground: 210 40% 98%;
@@ -110,15 +110,15 @@
     --success: 160 84% 39%;
     --success-foreground: 0 0% 100%;
 
-    --border: 217 33% 16%;
-    --input: 217 33% 16%;
+    --border: 219 24% 23%;
+    --input: 219 22% 35%;
     --ring: 217 91% 60%;
 
     --shadow-elegant: 0 4px 16px -2px rgba(0, 0, 0, 0.4), 0 2px 6px -1px rgba(0, 0, 0, 0.3);
     --shadow-subtle: 0 1px 3px 0 rgba(0, 0, 0, 0.3), 0 1px 2px -1px rgba(0, 0, 0, 0.2);
 
-    --sidebar-background: 222 47% 7%;
-    --sidebar-foreground: 215 16% 70%;
+    --sidebar-background: 222 39% 9%;
+    --sidebar-foreground: 215 20% 78%;
     --sidebar-primary: 217 91% 60%;
     --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 217 33% 12%;
@@ -188,27 +188,14 @@
     box-shadow: var(--shadow-elegant);
   }
 
-  /* Refined Glassmorphism */
-  .glass {
-    background: rgba(15, 23, 42, 0.7);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid hsl(var(--border));
-  }
-
+  .glass,
   .glass-strong {
-    background: rgba(15, 23, 42, 0.85);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
+    background-color: hsl(var(--card));
     border: 1px solid hsl(var(--border));
   }
 
-  /* Restrained Neutral Gradient Text */
   .gradient-text {
-    background: linear-gradient(135deg, hsl(210 40% 98%), hsl(215 16% 75%));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: hsl(var(--foreground));
   }
 
   /* Pill active indicator for sidebar */
@@ -302,4 +289,63 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+.admissions-dashboard {font-variant-numeric:tabular-nums}
+:where(a,button,input,select,textarea):focus-visible {outline:2px solid hsl(var(--ring));outline-offset:3px}
+
+:root {
+  --action-blue: #2458af;
+  --action-blue-hover: #19468f;
+  --cobalt-surface: repeating-radial-gradient(ellipse at 115% -60%, transparent 0 22px, rgb(200 225 255 / .12) 23px, transparent 24px 43px), linear-gradient(115deg, #173e8b, #215eb2);
+}
+
+/* Dark and light routes share the same ink and surface inside the featured panel. */
+.cobalt-panel {
+  --foreground: 0 0% 100%;
+  --muted-foreground: 215 100% 91%;
+  --primary: 211 100% 87%;
+  --primary-foreground: 219 80% 17%;
+  --border: 214 54% 53%;
+  --background: 219 67% 22%;
+  --muted: 218 58% 32%;
+  --secondary: 218 60% 29%;
+  --secondary-foreground: 0 0% 100%;
+  --ring: 0 0% 100%;
+  color: white;
+  background-color: #194893;
+  background-image: var(--cobalt-surface);
+  background-size: 640px 340px, cover;
+  background-position: right top, center;
+  background-repeat: no-repeat;
+}
+.cobalt-heading {
+  padding: clamp(1rem, 2.2vw, 2rem);
+  border-radius: .7rem;
+}
+.cobalt-heading :where(h1, h2, h3) { color: white; }
+.cobalt-heading :where(p.text-slate-400, span.text-slate-500) {color:#dceaff}
+.cobalt-heading :where(.text-indigo-400, .text-blue-500) {color:#c8e3ff}
+.cobalt-panel :focus-visible {outline-color:white}
+/* Compact tool headers and reading-page headers use the same cobalt palette. */
+.cobalt-compact { padding-block: 1.25rem; }
+.cobalt-editorial {
+  background-image: linear-gradient(110deg, #173e8b, #194893);
+  border-left: 4px solid #89baff;
+  text-align: left;
+}
+.cobalt-heading h1 { line-height: 1.18; text-wrap: balance; }
+.cobalt-heading p { line-height: 1.65; }
+@media (max-width: 640px) {
+  .cobalt-heading h1 { font-size: clamp(1.35rem, 5vw, 1.8rem); }
+}
+
+/* Grid items must shrink to their allocated track on narrow screens. */
+#root .grid > * { min-width: 0; }
+@media (max-width: 639px) {
+  main .cobalt-heading { overflow-wrap: anywhere; }
+  main select { max-width: 100%; min-width: 0; }
+  main input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  main textarea { max-width: 100%; }
+  main .cobalt-heading > .shrink-0 { flex-shrink: 1; }
 }

@@ -101,7 +101,7 @@ function AdminAuthGate({ onAuth }: { onAuth: () => void }) {
     return (
         <div className="min-h-screen flex items-center justify-center bg-background p-4">
             <Card className="w-full max-w-md glass-strong border-white/10">
-                <CardHeader className="text-center pb-2">
+                <CardHeader className="cobalt-panel cobalt-heading text-center">
                     <div className="mx-auto mb-4 w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-500/20">
                         <Lock className="h-8 w-8 text-white" />
                     </div>
@@ -1362,7 +1362,7 @@ function AdminSystemSettingsSection() {
                                 <Label className="text-xs text-muted-foreground flex items-center gap-1.5">
                                     <Monitor className="h-3 w-3 text-slate-400" /> Live Popup Preview
                                 </Label>
-                                <div className="border border-white/10 bg-[#0a0d14] rounded-xl p-6 text-center space-y-4 shadow-inner min-h-[220px] flex flex-col justify-center items-center">
+                                <div className="border border-white/10 bg-[#101827] rounded-xl p-6 text-center space-y-4 shadow-inner min-h-[220px] flex flex-col justify-center items-center">
                                     <div className="space-y-1">
                                         {shutdownConfig.errorCode && (
                                             <div className="text-4xl font-black font-mono tracking-tight text-white">
@@ -1792,7 +1792,7 @@ function AdminCertificateGeneratorSection() {
 
     return (
         <div className="space-y-6">
-            <div>
+            <div className="cobalt-panel cobalt-heading">
                 <h1 className="text-xl font-bold tracking-tight text-white flex items-center gap-2">
                     <Award className="h-5 w-5 text-amber-400" />
                     Certificate Generator Tool

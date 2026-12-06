@@ -386,7 +386,7 @@ export default function CutoffClash() {
       />
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-indigo-900/40 via-black to-black" />
 
-      <header className="sticky top-0 left-0 right-0 z-50 p-3 sm:p-4 flex items-center justify-between bg-black/80 backdrop-blur-md border-b border-white/10">
+      <header className="cobalt-panel sticky top-0 left-0 right-0 z-50 p-3 sm:p-4 flex items-center justify-between bg-black/80 backdrop-blur-md border-b border-white/10">
         <Link to="/" className="flex items-center gap-2 text-white/70 hover:text-white transition-colors">
           <ArrowLeft className="h-5 w-5" />
           <span className="font-semibold hidden sm:inline">Back</span>

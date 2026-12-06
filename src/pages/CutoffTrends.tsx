@@ -248,16 +248,15 @@ const CutoffTrends = () => {
       />
 
       {/* Header */}
-      <div className="space-y-2">
+      <div className="cobalt-panel cobalt-heading cobalt-compact space-y-2">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 shadow-lg shadow-indigo-500/20">
+          <div className="p-2.5 rounded-xl bg-white/10 border border-white/20">
             <TrendingUp className="h-5 w-5 text-white" />
           </div>
           <div>
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">Cutoff Trends</h1>
             <p className="text-sm text-muted-foreground">Track how cutoff ranks move across years</p>
           </div>
-          <Badge className="ml-auto bg-emerald-500/10 text-emerald-400 border-emerald-500/20 text-[10px]">New</Badge>
         </div>
       </div>
 
@@ -265,12 +264,12 @@ const CutoffTrends = () => {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {/* College-Branch Search */}
         <div className="sm:col-span-2 space-y-2 relative">
-          <Label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Search College + Branch</Label>
+          <Label htmlFor="trend-search" className="text-sm font-medium text-foreground">College and branch</Label>
           <div className="relative">
             <Search className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
             <Input
               className="pl-9 bg-white/5 border-white/10 text-base sm:text-sm"
-              placeholder="College name, code, or branch..."
+              id="trend-search" placeholder="College name, code, or branch..."
               value={collegeSearch}
               onChange={e => setCollegeSearch(e.target.value)}
             />
@@ -321,7 +320,7 @@ const CutoffTrends = () => {
               ))}
             </SelectContent>
           </Select>
-          <p className="text-[10px] text-muted-foreground/60">R2 by default. Change to compare other rounds.</p>
+          <p className="text-xs text-muted-foreground">R2 by default. Change to compare other rounds.</p>
         </div>
       </div>
 
@@ -356,13 +355,13 @@ const CutoffTrends = () => {
       {/* Chart */}
       {selectedCombos.length === 0 ? (
         <Card className="glass border-white/5">
-          <CardContent className="py-16 text-center">
-            <div className="mx-auto w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500/20 to-purple-500/20 flex items-center justify-center mb-4">
-              <BarChart3 className="h-8 w-8 text-indigo-400/60" />
+          <CardContent className="py-10 sm:py-12 text-center">
+            <div className="mx-auto w-16 h-16 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center mb-4">
+              <BarChart3 className="h-8 w-8 text-primary" />
             </div>
-            <h3 className="text-lg font-semibold mb-2">Search & Add College-Branch Combos</h3>
+            <h3 className="text-lg font-semibold mb-2">Compare college cutoffs</h3>
             <p className="text-sm text-muted-foreground max-w-md mx-auto">
-              Use the search above to find colleges and branches. Add up to 8 combos to see their cutoff trends charted side by side.
+              Choose a college and branch to see how its closing rank changed. Compare up to eight selections.
             </p>
           </CardContent>
         </Card>
@@ -454,7 +453,7 @@ const CutoffTrends = () => {
                           <span className="font-bold text-sm truncate">{analysis.combo.collegeCode}</span>
                         </div>
                         <p className="text-xs text-muted-foreground truncate" title={analysis.combo.branch}>{analysis.combo.branch}</p>
-                        <p className="text-[10px] text-muted-foreground/60 truncate mt-0.5">{analysis.combo.collegeName}</p>
+                        <p className="text-xs text-muted-foreground truncate mt-0.5">{analysis.combo.collegeName}</p>
                       </div>
                       {hasData && (
                         <div className={`flex items-center gap-1 px-2 py-1 rounded-full text-xs font-bold ${

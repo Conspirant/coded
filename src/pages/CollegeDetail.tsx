@@ -321,7 +321,6 @@ const CollegeDetail = () => {
       {/* ═══ College Header ═══ */}
       <div className="relative overflow-hidden border-b border-white/5">
         <div className="absolute inset-0 bg-gradient-to-b from-indigo-500/5 via-transparent to-transparent" />
-        <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500/5 rounded-full blur-3xl -mr-32 -mt-32" />
 
         <div className="relative max-w-6xl mx-auto px-4 py-6">
           <Link to="/colleges" className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground mb-4 transition-colors">
@@ -352,8 +351,8 @@ const CollegeDetail = () => {
               )}
             </div>
 
-            <div className="flex-1 min-w-0 space-y-3">
-              <h1 className="text-xl sm:text-3xl font-black tracking-tight leading-tight text-white">{displayName}</h1>
+            <div className="cobalt-panel cobalt-heading flex-1 min-w-0 space-y-3">
+              <h1 className="text-xl sm:text-3xl font-semibold tracking-tight leading-tight text-white">{displayName}</h1>
               {fullName !== displayName && (
                 <p className="text-sm text-muted-foreground leading-snug line-clamp-2">{fullName}</p>
               )}

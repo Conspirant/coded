@@ -329,7 +329,7 @@ const AICounselor = () => {
 
             {/* Model Training & Ground Truth Transparency Dialog (Deep Blue Theme) */}
             <Dialog open={showTransparency} onOpenChange={setShowTransparency}>
-                <DialogContent className="sm:max-w-2xl border-slate-800 bg-[#0b111e] text-slate-100 max-h-[88vh] overflow-y-auto">
+                <DialogContent className="sm:max-w-2xl border-slate-800 bg-[#101827] text-slate-100 max-h-[88vh] overflow-y-auto">
                     <DialogHeader>
                         <div className="flex items-center gap-3 mb-1">
                             <TesselAvatar size="sm" />
@@ -456,9 +456,9 @@ const AICounselor = () => {
             </Dialog>
 
             {/* Main Canvas with Deep Navy / Slate Blue Background (Dynamic Mobile Viewport) */}
-            <div className="flex flex-col h-[100dvh] w-full bg-[#080d1a] text-slate-100 relative overflow-hidden">
+            <div className="flex flex-col h-[100dvh] w-full bg-[#101827] text-slate-100 relative overflow-hidden">
                 {/* Header Bar */}
-                <div className="sticky top-0 z-20 flex items-center justify-between px-3 md:px-5 py-2.5 border-b border-slate-800/80 bg-[#080d1a]/95 backdrop-blur-md">
+                <div className="sticky top-0 z-20 flex flex-wrap gap-2 items-center justify-between px-3 md:px-5 py-2.5 border-b border-slate-800/80 bg-[#101827]/95 backdrop-blur-md">
                     <div className="flex items-center gap-1.5 sm:gap-2">
                         <SidebarTrigger className="h-8 w-8 text-slate-400 hover:text-white hover:bg-slate-800/80 rounded-lg transition-colors" />
                         <div className="flex items-center gap-2">
@@ -544,7 +544,7 @@ const AICounselor = () => {
 
                 {/* Expandable Preferences Drawer */}
                 {showFilters && (
-                    <div className="px-4 py-3.5 border-b border-slate-800 bg-[#0b111e]/95 backdrop-blur-md animate-fade-in-up z-10">
+                    <div className="px-4 py-3.5 border-b border-slate-800 bg-[#101827]/95 backdrop-blur-md animate-fade-in-up z-10">
                         <div className="max-w-3xl mx-auto space-y-3">
                             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 text-xs">
                                 <div>
@@ -578,7 +578,7 @@ const AICounselor = () => {
                                         <SelectTrigger className="h-8 text-xs bg-slate-950 border-slate-800 text-slate-100 focus:border-blue-500">
                                             <SelectValue placeholder="Category" />
                                         </SelectTrigger>
-                                        <SelectContent className="bg-[#0b111e] border-slate-800 text-slate-100">
+                                        <SelectContent className="bg-[#101827] border-slate-800 text-slate-100">
                                             <SelectItem value="GM">GM (General Merit)</SelectItem>
                                             <SelectItem value="GMR">GMR (GM Rural)</SelectItem>
                                             <SelectItem value="GMK">GMK (GM Kannada)</SelectItem>
@@ -607,7 +607,7 @@ const AICounselor = () => {
                                         <SelectTrigger className="h-8 text-xs bg-slate-950 border-slate-800 text-slate-100 focus:border-blue-500">
                                             <SelectValue placeholder="Location" />
                                         </SelectTrigger>
-                                        <SelectContent className="bg-[#0b111e] border-slate-800 text-slate-100">
+                                        <SelectContent className="bg-[#101827] border-slate-800 text-slate-100">
                                             <SelectItem value="all">Any Karnataka</SelectItem>
                                             <SelectItem value="metro">Bengaluru (Metro)</SelectItem>
                                             <SelectItem value="bangalore">Bengaluru City</SelectItem>
@@ -631,7 +631,7 @@ const AICounselor = () => {
                                         <SelectTrigger className="h-8 text-xs bg-slate-950 border-slate-800 text-slate-100 focus:border-blue-500">
                                             <SelectValue placeholder="Budget" />
                                         </SelectTrigger>
-                                        <SelectContent className="bg-[#0b111e] border-slate-800 text-slate-100">
+                                        <SelectContent className="bg-[#101827] border-slate-800 text-slate-100">
                                             <SelectItem value="all">All Quotas</SelectItem>
                                             <SelectItem value="govt">Govt Only (&lt;₹60k/yr)</SelectItem>
                                             <SelectItem value="private">Govt Quota in Pvt (&lt;₹1.2L/yr)</SelectItem>
@@ -652,7 +652,7 @@ const AICounselor = () => {
                                         <SelectTrigger className="h-8 text-xs bg-slate-950 border-slate-800 text-slate-100 focus:border-blue-500">
                                             <SelectValue placeholder="Stream" />
                                         </SelectTrigger>
-                                        <SelectContent className="bg-[#0b111e] border-slate-800 text-slate-100">
+                                        <SelectContent className="bg-[#101827] border-slate-800 text-slate-100">
                                             <SelectItem value="all">All Streams</SelectItem>
                                             <SelectItem value="tech">Tech (CSE/ISE/AI/DS)</SelectItem>
                                             <SelectItem value="circuital">Circuital (ECE/EEE/EIE)</SelectItem>
@@ -706,7 +706,7 @@ const AICounselor = () => {
 
                 {/* 269-College Quick Cutoff Dropdown Bar */}
                 {showCutoffBar && (
-                    <div className="p-3 border-b border-blue-900/40 bg-[#080d1a]/95 backdrop-blur-md animate-fade-in-up z-20">
+                    <div className="p-3 border-b border-blue-900/40 bg-[#101827]/95 backdrop-blur-md animate-fade-in-up z-20">
                         <div className="max-w-4xl mx-auto space-y-2.5">
                             <div className="flex items-center justify-between">
                                 <span className="text-[11px] font-semibold text-slate-200 uppercase font-mono tracking-wider flex items-center gap-1.5">
@@ -856,7 +856,7 @@ const AICounselor = () => {
                                 <TesselAvatar size="xl" className="border border-slate-800 shadow-md" />
                             </div>
 
-                            <div className="space-y-2 mb-6">
+                            <div className="cobalt-panel cobalt-heading space-y-2 mb-6">
                                 <h1 className="text-xl md:text-2xl font-bold tracking-tight text-slate-100">
                                     TesselBot – KCET & COMEDK Admissions Counselor
                                 </h1>
@@ -932,7 +932,7 @@ const AICounselor = () => {
                                                     remarkPlugins={[remarkGfm]}
                                                     components={{
                                                         table: ({ node, ...props }) => (
-                                                            <div className="my-3 overflow-hidden rounded-xl border border-slate-800 bg-[#080d1a]/95 shadow-md">
+                                                            <div className="my-3 overflow-hidden rounded-xl border border-slate-800 bg-[#101827]/95 shadow-md">
                                                                 <div className="overflow-x-auto w-full touch-pan-x scrollbar-thin scrollbar-thumb-slate-800">
                                                                     <table className="w-full text-left text-xs border-collapse min-w-[320px] sm:min-w-[460px]" {...props} />
                                                                 </div>
@@ -981,7 +981,7 @@ const AICounselor = () => {
                                                             inline ? (
                                                                 <code className="px-1.5 py-0.5 rounded bg-slate-800 text-blue-300 font-mono text-[11px] border border-slate-700/60" {...props} />
                                                             ) : (
-                                                                <div className="my-2.5 rounded-xl border border-slate-800 bg-[#080d1a] p-3 overflow-x-auto">
+                                                                <div className="my-2.5 rounded-xl border border-slate-800 bg-[#101827] p-3 overflow-x-auto">
                                                                     <code className="text-slate-200 font-mono text-xs block leading-relaxed" {...props} />
                                                                 </div>
                                                             ),
@@ -1173,7 +1173,7 @@ const AICounselor = () => {
                 </ScrollArea>
 
                 {/* Input Area (Mobile Safe-Area Optimized with Slate-Blue styling) */}
-                <div className="px-3 sm:px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-2 bg-[#080d1a]">
+                <div className="px-3 sm:px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-2 bg-[#101827]">
                     <div className="max-w-3xl mx-auto space-y-1.5">
                         <div className="relative rounded-2xl bg-slate-900/90 border border-slate-800 focus-within:border-blue-500/60 focus-within:ring-1 focus-within:ring-blue-500/40 transition-colors p-2 sm:p-2.5">
                             {/* Textarea */}

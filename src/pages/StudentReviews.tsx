@@ -88,7 +88,7 @@ export default function StudentReviews() {
 
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-12">
         {/* Header */}
-        <div className="space-y-2 border-b border-border/60 pb-6">
+        <div className="cobalt-panel cobalt-heading space-y-2 border-b border-border/60 pb-6">
           <div className="flex items-center justify-between gap-4 flex-wrap">
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
               Community Reviews

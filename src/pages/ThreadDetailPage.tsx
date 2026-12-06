@@ -95,7 +95,7 @@ const ThreadDetailPage: React.FC = () => {
 
   if (!post) {
     return (
-      <div className="min-h-screen bg-[#07090e] text-white py-20 px-4 flex flex-col items-center justify-center space-y-4">
+      <div className="cobalt-panel cobalt-heading text-center flex flex-col items-center justify-center space-y-4">
         <SEO title="Thread Not Found | KCET Coded Forum" description="The requested discussion thread was not found or has been removed." url="https://kcetcoded.dev/forum" />
         <h2 className="text-2xl font-bold">Thread Not Found</h2>
         <p className="text-slate-400 text-sm">The discussion thread you are looking for does not exist or has been removed.</p>
@@ -220,7 +220,7 @@ const ThreadDetailPage: React.FC = () => {
     post.replies.filter((r) => r.parentId === parentId);
 
   return (
-    <div className="min-h-screen bg-[#07090e] text-white pb-24">
+    <div className="min-h-screen bg-[#101827] text-white pb-24">
       <SEO
         title={`${post.title} | KCET Forum`}
         description={post.content.slice(0, 160)}
@@ -293,7 +293,7 @@ const ThreadDetailPage: React.FC = () => {
           </div>
 
           {/* Title */}
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-snug">
+          <h1 className="cobalt-panel cobalt-heading text-2xl sm:text-3xl font-semibold text-white tracking-tight leading-snug">
             {post.title}
           </h1>
 

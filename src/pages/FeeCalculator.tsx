@@ -243,7 +243,7 @@ export default function FeeCalculator() {
       />
 
       {/* Hero Header */}
-      <header className="border-b border-border/40 pb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <header className="cobalt-panel cobalt-heading border-b border-border/40 pb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex flex-wrap items-center gap-2 mb-2">
             <Badge variant="outline" className="bg-emerald-500/10 text-emerald-400 border-emerald-500/30 text-xs font-semibold flex items-center gap-1">
@@ -254,7 +254,7 @@ export default function FeeCalculator() {
               Updated: {KEA_FEE_METADATA_2026.effectiveDate}
             </Badge>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight flex items-center gap-2.5">
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight flex items-center gap-2.5">
             <Calculator className="h-7 w-7 text-primary" />
             KCET & UGCET Fee Calculator 2026–27
           </h1>

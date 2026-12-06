@@ -1,0 +1,19 @@
+.rank-header {padding:clamp(6px,2vw,26px) 0 0}
+.rank-season {color:hsl(var(--primary));font-weight:650;font-size:.85rem;letter-spacing:.035em}
+.rank-header h1 {font-size:clamp(2.4rem,4vw,4rem);line-height:1.03;letter-spacing:-.055em;font-weight:650;margin:.35rem 0 .8rem}
+.rank-tabs[role="tablist"] {background:transparent;border-radius:0;border-bottom:1px solid hsl(var(--border));padding:0 0 .4rem}
+.rank-tabs [role="tab"] {padding:.65rem .85rem;color:hsl(var(--muted-foreground))}
+.rank-tabs [role="tab"][data-state="active"] {color:white;background:var(--action-blue);box-shadow:inset 0 -2px hsl(var(--primary))}
+.score-field {min-width:0}
+.score-field input[type="number"] {height:3.5rem;font:600 1.75rem/1 system-ui,sans-serif;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.score-field input[type="range"] {display:block;height:1.5rem;background:linear-gradient(hsl(var(--primary)),hsl(var(--primary))) no-repeat left center,hsl(var(--muted));border-block:9px solid hsl(var(--card));border-radius:0}
+.score-field input[type="range"]::-webkit-slider-thumb {appearance:none;height:16px;width:16px;border-radius:50%;background:hsl(var(--primary));border:2px solid hsl(var(--card));box-shadow:0 0 0 1px hsl(var(--primary))}
+.rank-ticket {border-radius:8px;padding:1.15rem 1.3rem}
+.rank-ticket p,.rank-limits {display:flex;align-items:center;justify-content:space-between;font-size:.8rem;font-weight:550}
+.rank-ticket p span,.rank-ticket small {font-size:.75rem;color:#dbeaff}
+.rank-ticket strong {display:block;font-size:clamp(2.8rem,4.5vw,4.25rem);letter-spacing:-.065em;line-height:1.15;font-weight:600;font-variant-numeric:tabular-nums}
+.rank-ticket-rule {position:relative;height:4px;background:#9acbff;border-radius:3px;margin:1.15rem 0 .5rem}
+.rank-ticket-rule i {position:absolute;top:50%;transform:translate(-50%,-50%);width:10px;height:10px;background:white;border-radius:50%;box-shadow:0 0 0 2px #2156a1}
+.rank-limits {font-variant-numeric:tabular-nums}
+.rank-ticket small {display:block;margin-top:.15rem}
+@media(max-width:480px){.rank-tabs [role="tab"]{padding:.5rem .55rem}}

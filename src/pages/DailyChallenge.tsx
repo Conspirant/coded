@@ -481,13 +481,13 @@ const DailyChallenge = () => {
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="text-center mb-8"
+                    className="cobalt-panel cobalt-heading text-center mb-8"
                 >
                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass border border-white/10 mb-4">
                         <Calendar className="h-3.5 w-3.5 text-indigo-400" />
                         <span className="text-xs font-medium">{new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'short' })}</span>
                     </div>
-                    <h1 className="text-2xl sm:text-3xl font-black tracking-tight mb-2">
+                    <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight mb-2">
                         Daily <span className="gradient-text">KCET</span> Challenge
                     </h1>
                     <p className="text-sm text-muted-foreground">5 questions · 3 subjects · 1 shot per day</p>

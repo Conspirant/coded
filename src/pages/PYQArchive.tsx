@@ -518,7 +518,7 @@ export default function PYQArchive() {
       />
 
       {/* Header Banner */}
-      <div className="relative rounded-xl sm:rounded-2xl bg-gradient-to-br from-card via-card/90 to-primary/5 p-4 sm:p-8 border border-border shadow-xs overflow-hidden">
+      <div className="cobalt-panel cobalt-heading relative rounded-xl sm:rounded-2xl bg-gradient-to-br from-card via-card/90 to-primary/5 p-4 sm:p-8 border border-border shadow-xs overflow-hidden">
         <div className="relative z-10 max-w-3xl space-y-2 sm:space-y-3">
           <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
             <Badge variant="outline" className="font-mono text-[10px] sm:text-xs border-primary/40 text-primary bg-primary/10 px-2 sm:px-2.5 py-0.5">
@@ -531,7 +531,7 @@ export default function PYQArchive() {
               SOLVED SCHEMES
             </Badge>
           </div>
-          <h1 className="text-xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-foreground leading-tight">
+          <h1 className="text-xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-foreground leading-tight">
             2nd PUC Official Question Papers & Schemes of Evaluation
           </h1>
           <p className="text-xs sm:text-sm md:text-base text-muted-foreground leading-relaxed">
@@ -768,7 +768,7 @@ export default function PYQArchive() {
                       </Button>
                       <Button
                         size="sm"
-                        className="flex-1 text-xs h-8 flex items-center justify-center gap-1.5 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold cursor-pointer"
+                        className="flex-1 text-xs h-8 flex items-center justify-center gap-1.5 bg-[var(--action-blue)] hover:bg-[var(--action-blue-hover)] text-white font-semibold cursor-pointer"
                         onClick={() => downloadFile(doc.filePath, doc.fileName)}
                       >
                         <Download className="h-3.5 w-3.5" /> Download

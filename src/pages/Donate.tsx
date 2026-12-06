@@ -374,14 +374,14 @@ const Donate = () => {
             />
 
             {/* Simple Minimal Header */}
-            <div className="text-center space-y-3">
+            <div className="cobalt-panel cobalt-heading text-center space-y-3">
                 <div className="relative inline-block">
                     <Heart className="h-10 w-10 text-pink-500 fill-pink-500 mx-auto" />
                 </div>
-                <h1 className="text-2xl font-bold tracking-tight text-white font-sans">
+                <h1 className="text-2xl font-bold tracking-tight text-foreground font-sans">
                     Support KCET Coded
                 </h1>
-                <p className="text-xs text-slate-400 max-w-sm mx-auto leading-relaxed">
+                <p className="text-sm text-muted-foreground max-w-sm mx-auto leading-relaxed">
                     Help keep this platform free, fast, and accessible for all Karnataka students preparing for counseling.
                 </p>
             </div>
